@@ -54,6 +54,10 @@ struct ChallengeDetailView: View {
                     .buttonStyle(PressableButtonStyle(scale: 0.97))
                 }
 
+                if challenge.member(meID)?.state == .joined {
+                    TeamChatCard(challenge: challenge)
+                }
+
                 if challenge.type == .oneVsOne, board.count == 2 {
                     VersusCard(challenge: challenge, board: board, meID: meID)
                 } else {

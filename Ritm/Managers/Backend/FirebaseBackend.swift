@@ -348,7 +348,61 @@ final class FirebaseBackend: SocialBackend {
         }
     }
 
+    // MARK: Chat
+
+    private func messagesCollection(_ challenge: Challenge) -> CollectionReference {
+        db.collection("challenges").document(challenge.id).collection("messages")
+    }
+
+    func messages(in challenge: Challenge) -> AsyncThrowingStream<[ChatMessage], Error> {
+        let query = messagesCollection(challenge).order(by: "createdAt").limit(toLast: 150)
+        return AsyncThrowingStream { continuation in
+            let registration = query.addSnapshotListener { snapshot, error in
+                if let error {
+                    continuation.finish(throwing: Self.map(error))
+                    return
+                }
+                let messages = snapshot?.documents.compactMap(Self.message) ?? []
+                continuation.yield(messages)
+            }
+            continuation.onTermination = { _ in registration.remove() }
+        }
+    }
+
+    func sendMessage(in challenge: Challenge, text: String, cheer: Cheer?) async throws {
+        let me = try uid
+        do {
+            try await messagesCollection(challenge).document().setData([
+                "senderID": me,
+                "senderName": myName,
+                "text": String(text.prefix(ChatMessage.textLimit)),
+                "cheer": cheer?.rawValue ?? "",
+                "createdAt": FieldValue.serverTimestamp(),
+            ])
+        } catch {
+            throw Self.map(error)
+        }
+    }
+
+    func deleteMessage(_ message: ChatMessage, in challenge: Challenge) async throws {
+        try await messagesCollection(challenge).document(message.id).delete()
+    }
+
     // MARK: Parsing
+
+    nonisolated private static func message(_ doc: QueryDocumentSnapshot) -> ChatMessage? {
+        // `.estimate` gives just-sent messages a local time until the server confirms it.
+        let data = doc.data(with: .estimate)
+        guard let senderID = data["senderID"] as? String else { return nil }
+        return ChatMessage(
+            id: doc.documentID,
+            senderID: senderID,
+            senderName: data["senderName"] as? String ?? "",
+            text: data["text"] as? String ?? "",
+            cheer: Cheer(rawValue: data["cheer"] as? String ?? ""),
+            createdAt: (data["createdAt"] as? Timestamp)?.dateValue() ?? .now
+        )
+    }
 
     private static func friendshipID(_ a: String, _ b: String) -> String {
         [a, b].sorted().joined(separator: "_")
@@ -415,7 +469,7 @@ final class FirebaseBackend: SocialBackend {
     }
 
     /// Turns Firebase errors into friendly messages.
-    private static func map(_ error: Error) -> Error {
+    nonisolated private static func map(_ error: Error) -> Error {
         if error is BackendError { return error }
         let nsError = error as NSError
         guard nsError.domain == "FIRAuthErrorDomain" else {

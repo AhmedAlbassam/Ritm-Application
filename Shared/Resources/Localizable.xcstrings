@@ -933,6 +933,16 @@
         }
       }
     },
+    "Catch me if you can!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحقني إن استطعت!"
+          }
+        }
+      }
+    },
     "Century Legend": {
       "localizations": {
         "ar": {
@@ -1363,6 +1373,16 @@
         }
       }
     },
+    "Copy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ"
+          }
+        }
+      }
+    },
     "Create Account": {
       "localizations": {
         "ar": {
@@ -1653,12 +1673,32 @@
         }
       }
     },
+    "Don't forget today's check-in!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تنسَ تسجيل إنجاز اليوم!"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "تم"
+          }
+        }
+      }
+    },
+    "Done for today ✅ Your turn!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنجزت اليوم ✅ دورك الآن!"
           }
         }
       }
@@ -1963,6 +2003,26 @@
         }
       }
     },
+    "GG everyone! That was fun 🏆": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحسنتم جميعًا! كانت ممتعة 🏆"
+          }
+        }
+      }
+    },
+    "Game on!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لنبدأ المنافسة!"
+          }
+        }
+      }
+    },
     "Getting Started": {
       "localizations": {
         "ar": {
@@ -2073,6 +2133,16 @@
         }
       }
     },
+    "Great job today!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمل رائع اليوم!"
+          }
+        }
+      }
+    },
     "Great job, team!": {
       "localizations": {
         "ar": {
@@ -2149,6 +2219,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "العادات"
+          }
+        }
+      }
+    },
+    "Haha, I'm right behind you! 😄": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هههه، أنا خلفك تمامًا! 😄"
           }
         }
       }
@@ -2333,6 +2413,16 @@
         }
       }
     },
+    "Keep it up!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استمر!"
+          }
+        }
+      }
+    },
     "Keep learning 📚": {
       "localizations": {
         "ar": {
@@ -2459,6 +2549,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أقل"
+          }
+        }
+      }
+    },
+    "Let's all finish strong this week 💪": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لننهِ هذا الأسبوع بقوة جميعًا 💪"
           }
         }
       }
@@ -2633,6 +2733,16 @@
         }
       }
     },
+    "Message": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رسالة"
+          }
+        }
+      }
+    },
     "Milestone Reached!": {
       "localizations": {
         "ar": {
@@ -2649,6 +2759,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "فائت"
+          }
+        }
+      }
+    },
+    "Missed yesterday, back on track today.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فاتني الأمس، عدت للمسار اليوم."
           }
         }
       }
@@ -2729,6 +2849,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تقدّمي"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جديد"
           }
         }
       }
@@ -3383,6 +3513,16 @@
         }
       }
     },
+    "Ready to lose? 😏": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستعد للخسارة؟ 😏"
+          }
+        }
+      }
+    },
     "Recent Milestones": {
       "localizations": {
         "ar": {
@@ -3543,6 +3683,16 @@
         }
       }
     },
+    "Say hi to your team!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قل مرحبًا لفريقك!"
+          }
+        }
+      }
+    },
     "Search": {
       "localizations": {
         "ar": {
@@ -3583,12 +3733,42 @@
         }
       }
     },
+    "Send": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال"
+          }
+        }
+      }
+    },
     "Send Reset Link": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "إرسال الرابط"
+          }
+        }
+      }
+    },
+    "Send a cheer below or write a message to get things going.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل تشجيعًا من الأسفل أو اكتب رسالة لتبدأ."
+          }
+        }
+      }
+    },
+    "Send cheers and messages to your team": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل التشجيع والرسائل لفريقك"
           }
         }
       }
@@ -3899,6 +4079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مدة التحدي"
+          }
+        }
+      }
+    },
+    "Team Chat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دردشة الفريق"
           }
         }
       }
@@ -4253,6 +4443,16 @@
         }
       }
     },
+    "We're in this together!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نحن في هذا معًا!"
+          }
+        }
+      }
+    },
     "Weak": {
       "localizations": {
         "ar": {
@@ -4283,12 +4483,32 @@
         }
       }
     },
+    "Welcome everyone! 10 pages a day, we can do this 📚": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أهلًا بالجميع! ١٠ صفحات يوميًا، نستطيع فعلها 📚"
+          }
+        }
+      }
+    },
     "Welcome, %@!": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "أهلًا، %@!"
+          }
+        }
+      }
+    },
+    "What a streak!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يا لها من سلسلة!"
           }
         }
       }
@@ -4373,6 +4593,16 @@
         }
       }
     },
+    "Yesterday": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أمس"
+          }
+        }
+      }
+    },
     "You": {
       "localizations": {
         "ar": {
@@ -4449,6 +4679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أنجزت %1$lld من %2$lld يوم في «%3$@»."
+          }
+        }
+      }
+    },
+    "You've got this!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت قادر عليها!"
           }
         }
       }

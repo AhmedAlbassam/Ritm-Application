@@ -237,6 +237,71 @@ enum Grade: String {
     }
 }
 
+// MARK: - Challenge chat
+
+/// Preset encouragements. Stored by ID so each person sees them in their own language.
+enum Cheer: String, CaseIterable, Codable, Identifiable {
+    case keepItUp, youGotThis, greatJob, catchMe, dontForget, onFire, together, gameOn
+
+    var id: String { rawValue }
+
+    var emoji: String {
+        switch self {
+        case .keepItUp: "🔥"
+        case .youGotThis: "💪"
+        case .greatJob: "👏"
+        case .catchMe: "🏃"
+        case .dontForget: "⏰"
+        case .onFire: "🎉"
+        case .together: "🤝"
+        case .gameOn: "😤"
+        }
+    }
+
+    var text: String {
+        switch self {
+        case .keepItUp: String(localized: "Keep it up!")
+        case .youGotThis: String(localized: "You've got this!")
+        case .greatJob: String(localized: "Great job today!")
+        case .catchMe: String(localized: "Catch me if you can!")
+        case .dontForget: String(localized: "Don't forget today's check-in!")
+        case .onFire: String(localized: "What a streak!")
+        case .together: String(localized: "We're in this together!")
+        case .gameOn: String(localized: "Game on!")
+        }
+    }
+
+    var colors: [Color] {
+        switch self {
+        case .keepItUp: [.orange, .red]
+        case .youGotThis: [.blue, .indigo]
+        case .greatJob: [.yellow, .orange]
+        case .catchMe: [.mint, .teal]
+        case .dontForget: [.pink, .purple]
+        case .onFire: [.purple, .pink]
+        case .together: [.green, .teal]
+        case .gameOn: [.red, .orange]
+        }
+    }
+}
+
+struct ChatMessage: Codable, Hashable, Identifiable {
+    let id: String
+    let senderID: String
+    let senderName: String
+    var text: String
+    var cheer: Cheer?
+    var createdAt: Date
+
+    static let textLimit = 200
+
+    /// What to show: a cheer in the reader's language, otherwise the typed text.
+    var displayText: String {
+        if let cheer { return "\(cheer.emoji) \(cheer.text)" }
+        return text
+    }
+}
+
 /// What the user fills in when creating a challenge.
 struct ChallengeDraft {
     var title = ""

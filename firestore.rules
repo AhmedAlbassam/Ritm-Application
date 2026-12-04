@@ -42,6 +42,18 @@ service cloud.firestore {
                     && me() in request.resource.data.memberIds;
       allow update: if signedIn() && me() in resource.data.memberIds;
       allow delete: if signedIn() && resource.data.creatorID == me();
+
+      // Team chat: only members of the challenge can read or post.
+      match /messages/{messageID} {
+        function isMember() {
+          return me() in get(/databases/$(database)/documents/challenges/$(id)).data.memberIds;
+        }
+        allow read: if signedIn() && isMember();
+        allow create: if signedIn() && isMember()
+                      && request.resource.data.senderID == me()
+                      && request.resource.data.text.size() <= 200;
+        allow delete: if signedIn() && resource.data.senderID == me();
+      }
     }
   }
 }

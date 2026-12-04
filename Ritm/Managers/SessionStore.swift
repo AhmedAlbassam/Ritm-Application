@@ -220,6 +220,33 @@ final class SessionStore {
         await perform { try await $0.setCheckIn(challenge, day: .now, done: done) }
     }
 
+    // MARK: Chat
+
+    func messages(in challenge: Challenge) -> AsyncThrowingStream<[ChatMessage], Error> {
+        guard let backend else { return AsyncThrowingStream { $0.finish() } }
+        return backend.messages(in: challenge)
+    }
+
+    @discardableResult
+    func sendMessage(in challenge: Challenge, text: String, cheer: Cheer? = nil) async -> Bool {
+        guard let backend else { return false }
+        do {
+            try await backend.sendMessage(in: challenge, text: text, cheer: cheer)
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
+
+    func deleteMessage(_ message: ChatMessage, in challenge: Challenge) async {
+        do {
+            try await backend?.deleteMessage(message, in: challenge)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
     func challenge(id: String) -> Challenge? {
         challenges.first { $0.id == id }
     }

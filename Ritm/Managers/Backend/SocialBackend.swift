@@ -33,6 +33,12 @@ protocol SocialBackend: AnyObject {
     func respondToInvite(_ challenge: Challenge, accept: Bool) async throws
     func setCheckIn(_ challenge: Challenge, day: Date, done: Bool) async throws
     func leaveChallenge(_ challenge: Challenge) async throws
+
+    // Challenge chat
+    /// Live updates of the latest messages (oldest first) until the stream is cancelled.
+    func messages(in challenge: Challenge) -> AsyncThrowingStream<[ChatMessage], Error>
+    func sendMessage(in challenge: Challenge, text: String, cheer: Cheer?) async throws
+    func deleteMessage(_ message: ChatMessage, in challenge: Challenge) async throws
 }
 
 /// User-facing errors with friendly, localized messages.

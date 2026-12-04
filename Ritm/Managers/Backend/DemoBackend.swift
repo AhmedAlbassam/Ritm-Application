@@ -24,12 +24,15 @@ final class DemoBackend: SocialBackend {
         var outgoing: [FriendRequest]
         var challenges: [Challenge]
         var profiles: [String: PublicProfile]
+        /// Optional so saved demo data from before chat existed still loads.
+        var chats: [String: [ChatMessage]]?
     }
 
     private static let stateVersion = 2
     private static let fileURL = URL.applicationSupportDirectory.appending(path: "ritm-demo.json")
 
     private var state: State
+    private var chatListeners: [String: [UUID: AsyncThrowingStream<[ChatMessage], Error>.Continuation]] = [:]
 
     init() {
         if let data = try? Data(contentsOf: Self.fileURL),
@@ -38,6 +41,9 @@ final class DemoBackend: SocialBackend {
             state = saved
         } else {
             state = Self.seed()
+        }
+        if state.chats == nil {
+            state.chats = Self.seedChats(me: state.me.id)
         }
     }
 
@@ -205,6 +211,93 @@ final class DemoBackend: SocialBackend {
         save()
     }
 
+    // MARK: Chat
+
+    func messages(in challenge: Challenge) -> AsyncThrowingStream<[ChatMessage], Error> {
+        let id = challenge.id
+        let token = UUID()
+        return AsyncThrowingStream { continuation in
+            continuation.yield(state.chats?[id] ?? [])
+            chatListeners[id, default: [:]][token] = continuation
+            continuation.onTermination = { [weak self] _ in
+                Task { @MainActor in self?.chatListeners[id]?[token] = nil }
+            }
+        }
+    }
+
+    func sendMessage(in challenge: Challenge, text: String, cheer: Cheer?) async throws {
+        append(ChatMessage(
+            id: UUID().uuidString, senderID: me, senderName: state.me.name,
+            text: String(text.prefix(ChatMessage.textLimit)), cheer: cheer, createdAt: .now
+        ), to: challenge.id)
+        simulateReply(in: challenge)
+    }
+
+    func deleteMessage(_ message: ChatMessage, in challenge: Challenge) async throws {
+        state.chats?[challenge.id]?.removeAll { $0.id == message.id }
+        save()
+        broadcast(challenge.id)
+    }
+
+    private func append(_ message: ChatMessage, to challengeID: String) {
+        state.chats?[challengeID, default: []].append(message)
+        save()
+        broadcast(challengeID)
+    }
+
+    private func broadcast(_ challengeID: String) {
+        let messages = state.chats?[challengeID] ?? []
+        for continuation in chatListeners[challengeID, default: [:]].values {
+            continuation.yield(messages)
+        }
+    }
+
+    /// A friend in the challenge answers a couple of seconds later.
+    private func simulateReply(in challenge: Challenge) {
+        guard let friend = challenge.joinedMembers.filter({ $0.id != me }).randomElement() else { return }
+        let replies: [(String, Cheer?)] = [
+            ("", .keepItUp), ("", .gameOn), ("", .together), ("", .catchMe),
+            (String(localized: "Haha, I'm right behind you! 😄"), nil),
+            (String(localized: "Done for today ✅ Your turn!"), nil),
+            (String(localized: "Let's all finish strong this week 💪"), nil),
+        ]
+        guard let reply = replies.randomElement() else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(Double.random(in: 1.8...3.2)))
+            append(ChatMessage(
+                id: UUID().uuidString, senderID: friend.id, senderName: friend.name,
+                text: reply.0, cheer: reply.1, createdAt: .now
+            ), to: challenge.id)
+        }
+    }
+
+    private static func seedChats(me: String) -> [String: [ChatMessage]] {
+        let now = Date.now
+        func message(_ sender: String, _ name: String, _ text: String = "", cheer: Cheer? = nil, hoursAgo: Double) -> ChatMessage {
+            ChatMessage(id: UUID().uuidString, senderID: sender, senderName: name, text: text, cheer: cheer,
+                        createdAt: now.addingTimeInterval(-hoursAgo * 3600))
+        }
+        return [
+            "demo-duel": [
+                message("demo-sara", "Sara", String(localized: "Ready to lose? 😏"), hoursAgo: 90),
+                message(me, "Admin", cheer: .gameOn, hoursAgo: 89),
+                message("demo-sara", "Sara", cheer: .catchMe, hoursAgo: 20),
+                message("demo-sara", "Sara", String(localized: "Done for today ✅ Your turn!"), hoursAgo: 3),
+            ],
+            "demo-group": [
+                message("demo-lina", "Lina", String(localized: "Welcome everyone! 10 pages a day, we can do this 📚"), hoursAgo: 216),
+                message("demo-omar", "Omar", cheer: .together, hoursAgo: 215),
+                message("demo-khalid", "Khalid", String(localized: "Missed yesterday, back on track today."), hoursAgo: 30),
+                message("demo-lina", "Lina", cheer: .youGotThis, hoursAgo: 29),
+                message("demo-omar", "Omar", cheer: .onFire, hoursAgo: 5),
+            ],
+            "demo-finished": [
+                message("demo-sara", "Sara", String(localized: "GG everyone! That was fun 🏆"), hoursAgo: 140),
+                message(me, "Admin", cheer: .greatJob, hoursAgo: 139),
+            ],
+        ]
+    }
+
     // MARK: Simulation
 
     /// Makes the demo feel alive: requests get accepted, invites get joined,
@@ -349,7 +442,8 @@ final class DemoBackend: SocialBackend {
             incoming: [request],
             outgoing: [],
             challenges: [duel, group, finished, invite],
-            profiles: Dictionary(uniqueKeysWithValues: profiles.map { ($0.id, $0) })
+            profiles: Dictionary(uniqueKeysWithValues: profiles.map { ($0.id, $0) }),
+            chats: seedChats(me: admin.id)
         )
     }
 }
