@@ -23,6 +23,17 @@ struct FriendsView: View {
                     .listRowInsets(EdgeInsets())
                 }
 
+                Section {
+                    InviteShareCard(
+                        title: "Invite friends with a link",
+                        subtitle: "They tap it and you're instantly friends.",
+                        makeLink: { await session.friendInviteLink() },
+                        message: { link in String(localized: "Join me on Ritm and let's build our daily rhythm together! 💪 Tap to add me as a friend: \(link.absoluteString)") }
+                    )
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
                 if !session.incomingRequests.isEmpty {
                     Section {
                         ForEach(session.incomingRequests) { request in
@@ -188,7 +199,7 @@ struct FriendsView: View {
                     .font(.subheadline.weight(.bold))
             }
             .buttonStyle(.borderedProminent)
-            .tint(.indigo)
+            .tint(Color.ritmAccent)
             .buttonBorderShape(.capsule)
         }
         .frame(maxWidth: .infinity)

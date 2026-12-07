@@ -12,7 +12,7 @@ struct CategoryFilterBar: View {
                 CategoryChip(
                     title: String(localized: "All"),
                     icon: "square.grid.2x2.fill",
-                    color: .indigo,
+                    color: Color.ritmAccent,
                     count: totalCount,
                     isSelected: selection == nil
                 ) {

@@ -177,7 +177,7 @@ private struct LoginForm: View {
                 Spacer()
                 Button("Forgot password?") { showForgotPassword = true }
                     .font(.footnote.weight(.semibold))
-                    .tint(.indigo)
+                    .tint(Color.ritmAccent)
             }
 
             PrimaryButton(title: "Log In", icon: "arrow.right", isLoading: isLoading, isEnabled: canSubmit, action: submit)
@@ -258,9 +258,9 @@ private struct SignUpFlow: View {
                     } label: {
                         Image(systemName: "chevron.backward")
                             .font(.ritm(.headline, weight: .semibold))
-                            .foregroundStyle(.indigo)
+                            .foregroundStyle(Color.ritmAccent)
                             .frame(width: 54, height: 54)
-                            .background(Color.indigo.opacity(0.12), in: Circle())
+                            .background(Color.ritmAccent.opacity(0.12), in: Circle())
                     }
                     .buttonStyle(PressableButtonStyle())
                     .accessibilityLabel(Text("Back"))

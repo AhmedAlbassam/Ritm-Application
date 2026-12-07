@@ -58,6 +58,15 @@ struct ChallengeDetailView: View {
                     TeamChatCard(challenge: challenge)
                 }
 
+                if challenge.type == .group, phase != .finished, challenge.member(meID)?.state == .joined {
+                    InviteShareCard(
+                        title: "Invite more people",
+                        subtitle: "Anyone with the link can join this group challenge.",
+                        makeLink: { await session.challengeInviteLink(for: challenge) },
+                        message: { link in String(localized: "Join my challenge “\(challenge.title)” on Ritm! 🏆 Tap to join: \(link.absoluteString)") }
+                    )
+                }
+
                 if challenge.type == .oneVsOne, board.count == 2 {
                     VersusCard(challenge: challenge, board: board, meID: meID)
                 } else {
@@ -199,7 +208,7 @@ struct ChallengeDetailView: View {
         .padding(20)
         .frame(maxWidth: .infinity)
         .background(
-            LinearGradient(colors: [color, color.opacity(0.65), .indigo.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing),
+            LinearGradient(colors: [color, color.opacity(0.65), Color.ritmAccent.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing),
             in: RoundedRectangle(cornerRadius: 26, style: .continuous)
         )
         .shadow(color: color.opacity(0.35), radius: 16, y: 8)
@@ -282,7 +291,7 @@ struct LeaderboardCard: View {
                                     .foregroundStyle(.white)
                                     .padding(.horizontal, 6)
                                     .padding(.vertical, 2)
-                                    .background(Color.indigo, in: Capsule())
+                                    .background(Color.ritmAccent, in: Capsule())
                             }
                         }
                         LinearProgressBar(progress: entry.rate, color: color, height: 6)
@@ -296,7 +305,7 @@ struct LeaderboardCard: View {
                 .padding(10)
                 .background(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(entry.id == meID ? Color.indigo.opacity(0.08) : .clear)
+                        .fill(entry.id == meID ? Color.ritmAccent.opacity(0.08) : .clear)
                 )
                 .contentShape(Rectangle())
                 }

@@ -4,7 +4,7 @@ import SwiftUI
 @main
 struct RitmApp: App {
     @State private var store: DataStore
-    @State private var session = SessionStore()
+    @State private var session = SessionStore.shared
 
     init() {
         // Connects to Firebase when GoogleService-Info.plist is in the app (see README).
@@ -17,6 +17,7 @@ struct RitmApp: App {
         // Set the notification delegate as early as possible so taps on and
         // actions from reminders are handled even on a cold launch.
         NotificationManager.shared.configure(with: store.container)
+        SessionStore.shared.attach(store.container)
     }
 
     var body: some Scene {
@@ -58,6 +59,7 @@ struct AppGate: View {
         }
         .animation(.easeInOut(duration: 0.45), value: session.phase)
         .animation(.easeInOut(duration: 0.5), value: hasCompletedOnboarding)
+        .onOpenURL { url in session.handleIncomingURL(url) }
         .task { await session.restore() }
     }
 }

@@ -3,11 +3,10 @@ import SwiftUI
 import WidgetKit
 
 extension LinearGradient {
-    static let ritmWidget = LinearGradient(
-        colors: [Color(red: 0.31, green: 0.36, blue: 0.95), Color(red: 0.48, green: 0.29, blue: 0.92), Color(red: 0.72, green: 0.24, blue: 0.85)],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
+    /// The theme chosen in the app (shared through the App Group).
+    static var ritmWidget: LinearGradient {
+        LinearGradient(colors: AppTheme.saved.colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 }
 
 struct WidgetRing: View {

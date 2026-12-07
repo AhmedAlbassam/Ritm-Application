@@ -49,6 +49,9 @@ targets:
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, ar]
         RitmAppGroupID: $(APP_GROUP_ID)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [ritm]
         UIAppFonts:
           - ElMessiri-SemiBold.ttf
           - ElMessiri-Bold.ttf

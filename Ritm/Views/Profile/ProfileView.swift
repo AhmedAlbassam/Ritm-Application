@@ -23,9 +23,9 @@ struct ProfileView: View {
 
     private var accentColors: [Color] {
         if let category = profile.favoriteCategory {
-            return [category.color, category.color.opacity(0.6), .indigo.opacity(0.7)]
+            return [category.color, category.color.opacity(0.6), Color.ritmAccent.opacity(0.7)]
         }
-        return [.indigo, .purple, .pink.opacity(0.8)]
+        return Color.ritmGradientColors
     }
 
     var body: some View {
@@ -99,7 +99,7 @@ struct ProfileView: View {
                             Label("Add a bio", systemImage: "plus.circle.fill")
                                 .font(.subheadline.weight(.semibold))
                         }
-                        .tint(.indigo)
+                        .tint(Color.ritmAccent)
                     }
                 } else {
                     Text(profile.bio)
@@ -157,7 +157,7 @@ struct ProfileView: View {
                         badges.isEmpty ? Text("Choose") : Text("Change")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .tint(.indigo)
+                    .tint(Color.ritmAccent)
                 }
             }
 

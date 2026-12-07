@@ -128,7 +128,7 @@ struct TodayView: View {
                 viewModel.addGoalRequest = AddGoalRequest()
             }
             .buttonStyle(.bordered)
-            .tint(viewModel.selectedCategory?.color ?? .indigo)
+            .tint(viewModel.selectedCategory?.color ?? Color.ritmAccent)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)

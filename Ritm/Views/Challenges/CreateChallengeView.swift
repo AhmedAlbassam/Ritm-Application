@@ -233,7 +233,7 @@ struct CreateChallengeView: View {
                                 Spacer()
                                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                                     .font(.title3)
-                                    .foregroundStyle(selected ? Color.indigo : Color.secondary)
+                                    .foregroundStyle(selected ? Color.ritmAccent : Color.secondary)
                                     .contentTransition(.symbolEffect(.replace))
                             }
                             .padding(.horizontal, 16)

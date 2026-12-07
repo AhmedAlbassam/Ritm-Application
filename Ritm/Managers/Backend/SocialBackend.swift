@@ -34,6 +34,17 @@ protocol SocialBackend: AnyObject {
     func setCheckIn(_ challenge: Challenge, day: Date, done: Bool) async throws
     func leaveChallenge(_ challenge: Challenge) async throws
 
+    // Cloud backup of personal goals
+    func fetchGoalBackups() async throws -> [GoalBackup]
+    /// Makes the cloud copy match `backups` exactly (adds, updates and removes).
+    func replaceGoalBackups(with backups: [GoalBackup]) async throws
+
+    // Invite links
+    func friendInviteCode() async throws -> String
+    func challengeInviteCode(for challenge: Challenge) async throws -> String
+    func fetchInvite(code: String) async throws -> Invite
+    func acceptInvite(_ invite: Invite) async throws
+
     // Challenge chat
     /// Live updates of the latest messages (oldest first) until the stream is cancelled.
     func messages(in challenge: Challenge) -> AsyncThrowingStream<[ChatMessage], Error>
@@ -56,6 +67,7 @@ enum BackendError: LocalizedError {
     case cannotAddYourself
     case alreadyFriends
     case requestAlreadySent
+    case inviteNotFound
     case unknown(String)
 
     var errorDescription: String? {
@@ -74,6 +86,7 @@ enum BackendError: LocalizedError {
         case .cannotAddYourself: String(localized: "That's you! Search for a friend's email or phone.")
         case .alreadyFriends: String(localized: "You're already friends.")
         case .requestAlreadySent: String(localized: "You already sent a request to this person.")
+        case .inviteNotFound: String(localized: "This invite link is no longer valid.")
         case .unknown(let message): message
         }
     }

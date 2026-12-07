@@ -134,7 +134,7 @@ private struct LevelHeaderCard: View {
         .foregroundStyle(.white)
         .padding(20)
         .background(LinearGradient.brand, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: .indigo.opacity(0.3), radius: 16, y: 8)
+        .shadow(color: Color.ritmAccent.opacity(0.3), radius: 16, y: 8)
         .accessibilityElement(children: .combine)
     }
 }

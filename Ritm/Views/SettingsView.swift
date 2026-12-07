@@ -9,6 +9,9 @@ struct SettingsView: View {
     @State private var confirmDelete = false
     @State private var isDeleting = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = true
+    @State private var isRestoring = false
+    @State private var confirmRestore = false
+    @State private var restoreResult: String?
 
     private var currentLanguageName: String {
         let code = Bundle.main.preferredLocalizations.first ?? "en"
@@ -91,6 +94,70 @@ struct SettingsView: View {
                     } header: {
                         Text("Account")
                     }
+
+                    Section {
+                        HStack(spacing: 12) {
+                            Image(systemName: session.isBackingUp ? "arrow.triangle.2.circlepath.icloud.fill" : "checkmark.icloud.fill")
+                                .font(.title2)
+                                .foregroundStyle(Color.ritmAccent)
+                                .symbolEffect(.pulse, isActive: session.isBackingUp)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Goals are backed up automatically")
+                                    .font(.subheadline.weight(.semibold))
+                                if session.isBackingUp {
+                                    Text("Backing up…")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                } else if let date = session.lastBackupDate {
+                                    Text("Last backup: \(date.formatted(.relative(presentation: .named)))")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                } else {
+                                    Text("Not backed up yet")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        Button {
+                            Task { await session.backupGoals() }
+                        } label: {
+                            Label("Back Up Now", systemImage: "icloud.and.arrow.up.fill")
+                        }
+                        .disabled(session.isBackingUp || isRestoring)
+                        Button {
+                            confirmRestore = true
+                        } label: {
+                            if isRestoring {
+                                ProgressView()
+                            } else {
+                                Label("Restore from Cloud", systemImage: "icloud.and.arrow.down.fill")
+                            }
+                        }
+                        .disabled(session.isBackingUp || isRestoring)
+                    } header: {
+                        Text("Cloud Backup")
+                    } footer: {
+                        Text("Your personal goals and check-ins are saved to your account, so a new phone loses nothing. Restoring adds anything missing on this phone and never deletes.")
+                    }
+                }
+
+                Section {
+                    NavigationLink {
+                        ThemePickerView()
+                    } label: {
+                        HStack {
+                            Label("Theme", systemImage: "paintpalette.fill")
+                            Spacer()
+                            Text(ThemeStore.shared.theme.title)
+                                .foregroundStyle(.secondary)
+                            Circle()
+                                .fill(LinearGradient.brand)
+                                .frame(width: 22, height: 22)
+                        }
+                    }
+                } header: {
+                    Text("Appearance")
                 }
 
                 Section {
@@ -174,12 +241,35 @@ struct SettingsView: View {
             } message: {
                 Text("Your personal goals stay on this device.")
             }
+            .confirmationDialog("Restore goals from the cloud?", isPresented: $confirmRestore, titleVisibility: .visible) {
+                Button("Restore") { restore() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Goals and check-ins saved to your account are added to this phone. Nothing here is deleted.")
+            }
+            .alert("Restore Complete", isPresented: Binding(get: { restoreResult != nil }, set: { if !$0 { restoreResult = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(restoreResult ?? "")
+            }
             .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete Account", role: .destructive) { deleteAccount() }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("This permanently deletes your Ritm account, profile and friendships. This can't be undone.")
             }
+        }
+    }
+
+    private func restore() {
+        isRestoring = true
+        Task {
+            if let changed = await session.restoreGoals() {
+                restoreResult = changed == 0
+                    ? String(localized: "Everything is already up to date on this phone.")
+                    : String(localized: "Restored \(changed) goals from your account.")
+            }
+            isRestoring = false
         }
     }
 

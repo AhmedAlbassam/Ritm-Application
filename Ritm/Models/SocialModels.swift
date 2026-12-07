@@ -112,6 +112,8 @@ struct Challenge: Codable, Hashable, Identifiable {
     var durationDays: Int
     var members: [ChallengeMember]
     var createdAt: Date
+    /// Set once someone creates a shareable invite link (group challenges only).
+    var inviteCode: String?
 
     var endDate: Date { startDate.addingDays(durationDays - 1) }
 
@@ -234,6 +236,81 @@ enum Grade: String {
         case .d: String(localized: "A start. Next time, stronger!")
         case .f: String(localized: "Every journey starts somewhere.")
         }
+    }
+}
+
+// MARK: - Invite links
+
+/// A shareable invitation, stored at invites/{code}.
+struct Invite: Identifiable, Equatable {
+    enum Kind: String {
+        case friend, challenge
+
+        /// Short path segment used in links: /i/f/<code> or /i/c/<code>.
+        var pathSegment: String { self == .friend ? "f" : "c" }
+    }
+
+    var id: String { code }
+    let code: String
+    let kind: Kind
+    let ownerID: String
+    let ownerName: String
+    var challengeID: String?
+    var challengeTitle: String?
+    var challengeCategory: GoalCategory?
+    var challengeDays: Int?
+}
+
+/// An invite link the app was opened with, before its details are loaded.
+struct IncomingInvite: Identifiable, Equatable {
+    var id: String { code }
+    let kind: Invite.Kind
+    let code: String
+
+    /// Accepts `ritm://invite/f/<code>` and `https://<host>/i/f/<code>`.
+    init?(url: URL) {
+        var parts = url.pathComponents.filter { $0 != "/" }
+        if url.scheme == "ritm" {
+            guard url.host == "invite" else { return nil }
+        } else {
+            guard parts.first == "i" else { return nil }
+            parts.removeFirst()
+        }
+        guard parts.count >= 2, !parts[1].isEmpty else { return nil }
+        switch parts[0] {
+        case "f": kind = .friend
+        case "c": kind = .challenge
+        default: return nil
+        }
+        code = parts[1]
+    }
+}
+
+enum InviteLinkBuilder {
+    /// https://<firebase-project-id>.web.app, from GoogleService-Info.plist.
+    static var webBase: URL? {
+        guard let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
+              let config = NSDictionary(contentsOfFile: path),
+              let projectID = config["PROJECT_ID"] as? String
+        else { return nil }
+        return URL(string: "https://\(projectID).web.app")
+    }
+
+    /// A WhatsApp-friendly web link when Firebase Hosting is available, otherwise a direct app link.
+    static func url(kind: Invite.Kind, code: String, name: String, title: String? = nil) -> URL? {
+        guard let base = webBase else {
+            return URL(string: "ritm://invite/\(kind.pathSegment)/\(code)")
+        }
+        var components = URLComponents(url: base.appending(path: "i/\(kind.pathSegment)/\(code)"), resolvingAgainstBaseURL: false)
+        var query = [URLQueryItem(name: "n", value: name)]
+        if let title { query.append(URLQueryItem(name: "t", value: title)) }
+        components?.queryItems = query
+        return components?.url
+    }
+
+    static func randomCode() -> String {
+        let alphabet = Array("abcdefghijkmnpqrstuvwxyz23456789")
+        return String((0..<10).map { _ in alphabet.randomElement()! })
     }
 }
 

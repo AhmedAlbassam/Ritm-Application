@@ -75,7 +75,7 @@ struct ResultsBoardView: View {
                             ShareCardButton(content: shareContent) {
                                 Label("Share Results", systemImage: "square.and.arrow.up")
                                     .font(.ritm(.headline, weight: .semibold))
-                                    .foregroundStyle(.indigo)
+                                    .foregroundStyle(Color.ritmAccent)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 16)
                                     .background(.white, in: Capsule())

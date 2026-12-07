@@ -1,11 +1,14 @@
 import Foundation
 import Observation
+import SwiftData
 import UIKit
 
 /// Who's logged in, plus the cached friends and challenges for the social tabs.
 @MainActor
 @Observable
 final class SessionStore {
+    static let shared = SessionStore()
+
     enum Phase: Equatable {
         case loading
         case signedOut
@@ -26,7 +29,17 @@ final class SessionStore {
     /// Set right after login/sign-up to show a welcome banner.
     var welcomeName: String?
 
+    /// An invite link the app was opened with; shown once someone is signed in.
+    var pendingInvite: IncomingInvite?
+
+    // Cloud backup state
+    private(set) var isBackingUp = false
+    private(set) var lastBackupDate: Date? = UserDefaults.standard.object(forKey: "lastGoalBackup") as? Date
+
     @ObservationIgnored private var backend: SocialBackend?
+    @ObservationIgnored private var container: ModelContainer?
+    @ObservationIgnored private var backupTask: Task<Void, Never>?
+    @ObservationIgnored private var isRestoring = false
     @ObservationIgnored private let modeKey = "sessionMode"
 
     var user: UserProfile? {
@@ -51,6 +64,7 @@ final class SessionStore {
             if let profile = await demo.restoreSession() {
                 phase = .signedIn(profile)
                 await refresh()
+                await syncGoalsOnLaunch()
                 return
             }
         }
@@ -59,6 +73,7 @@ final class SessionStore {
             backend = online
             phase = .signedIn(profile)
             await refresh()
+            await syncGoalsOnLaunch()
             return
         }
         phase = .signedOut
@@ -69,6 +84,7 @@ final class SessionStore {
         let profile = try await online.signIn(email: email, password: password)
         finishLogin(backend: online, profile: profile, mode: "online")
         await refresh()
+        await syncGoalsAfterLogin()
     }
 
     func signUp(_ data: SignUpData) async throws {
@@ -76,6 +92,7 @@ final class SessionStore {
         let profile = try await online.signUp(data)
         finishLogin(backend: online, profile: profile, mode: "online")
         await refresh()
+        await syncGoalsAfterLogin()
     }
 
     func sendPasswordReset(email: String) async throws {
@@ -90,6 +107,7 @@ final class SessionStore {
         guard let profile = try? await demo.signIn(email: "admin", password: "") else { return }
         finishLogin(backend: demo, profile: profile, mode: "demo")
         await refresh()
+        await syncGoalsAfterLogin()
     }
     #endif
 
@@ -218,6 +236,126 @@ final class SessionStore {
             challenges[index].members[memberIndex].checkIns.remove(key)
         }
         await perform { try await $0.setCheckIn(challenge, day: .now, done: done) }
+    }
+
+    // MARK: Invite links
+
+    /// Called for every URL the app is opened with.
+    func handleIncomingURL(_ url: URL) {
+        guard let invite = IncomingInvite(url: url) else { return }
+        pendingInvite = invite
+    }
+
+    func fetchInvite(code: String) async throws -> Invite {
+        guard let backend else { throw BackendError.notSignedIn }
+        return try await backend.fetchInvite(code: code)
+    }
+
+    func acceptInvite(_ invite: Invite) async throws {
+        guard let backend else { throw BackendError.notSignedIn }
+        try await backend.acceptInvite(invite)
+        await refresh()
+    }
+
+    func friendInviteLink() async -> URL? {
+        guard let backend, let user else { return nil }
+        guard let code = try? await backend.friendInviteCode() else { return nil }
+        return InviteLinkBuilder.url(kind: .friend, code: code, name: user.name)
+    }
+
+    func challengeInviteLink(for challenge: Challenge) async -> URL? {
+        guard let backend, let user else { return nil }
+        do {
+            let code = try await backend.challengeInviteCode(for: challenge)
+            return InviteLinkBuilder.url(kind: .challenge, code: code, name: user.name, title: challenge.title)
+        } catch {
+            errorMessage = error.localizedDescription
+            return nil
+        }
+    }
+
+    // MARK: Cloud backup of personal goals
+
+    /// Gives the session access to the personal goals database.
+    func attach(_ container: ModelContainer) {
+        self.container = container
+    }
+
+    /// Backs up a few seconds after the last change, so bursts of edits upload once.
+    func scheduleGoalBackup() {
+        guard user != nil, !isRestoring else { return }
+        backupTask?.cancel()
+        backupTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled else { return }
+            await backupGoals(showErrors: false)
+        }
+    }
+
+    @discardableResult
+    func backupGoals(showErrors: Bool = true) async -> Bool {
+        guard let backend, let context = container?.mainContext, !isRestoring else { return false }
+        isBackingUp = true
+        defer { isBackingUp = false }
+        let goals = (try? context.fetch(FetchDescriptor<Goal>())) ?? []
+        do {
+            try await backend.replaceGoalBackups(with: goals.map(GoalBackup.init))
+            lastBackupDate = .now
+            UserDefaults.standard.set(lastBackupDate, forKey: "lastGoalBackup")
+            return true
+        } catch {
+            if showErrors { errorMessage = error.localizedDescription }
+            return false
+        }
+    }
+
+    /// Merges the cloud copy into this device: adds missing goals and missing check-ins.
+    /// Nothing on the device is deleted. Returns the number of goals added or updated.
+    @discardableResult
+    func restoreGoals(showErrors: Bool = true) async -> Int? {
+        guard let backend, let context = container?.mainContext else { return nil }
+        isRestoring = true
+        defer { isRestoring = false }
+        do {
+            let backups = try await backend.fetchGoalBackups()
+            let local = (try? context.fetch(FetchDescriptor<Goal>())) ?? []
+            let byID = Dictionary(local.map { ($0.id.uuidString, $0) }, uniquingKeysWith: { first, _ in first })
+            var changed = 0
+            for backup in backups {
+                if let goal = byID[backup.id] {
+                    if backup.addMissingCheckIns(to: goal) > 0 { changed += 1 }
+                } else {
+                    backup.restore(into: context)
+                    changed += 1
+                }
+            }
+            if changed > 0 {
+                try? context.save()
+                AppEvents.goalsDidChange(in: context)
+                let all = (try? context.fetch(FetchDescriptor<Goal>())) ?? []
+                await NotificationManager.shared.syncReminders(for: all)
+            }
+            return changed
+        } catch {
+            if showErrors { errorMessage = error.localizedDescription }
+            return nil
+        }
+    }
+
+    /// After logging in: bring back goals from the account, then upload the merged result.
+    private func syncGoalsAfterLogin() async {
+        await restoreGoals(showErrors: false)
+        await backupGoals(showErrors: false)
+    }
+
+    /// On launch with a saved session: restore only if this device has no goals (e.g. a reinstall).
+    private func syncGoalsOnLaunch() async {
+        guard let context = container?.mainContext else { return }
+        let count = (try? context.fetchCount(FetchDescriptor<Goal>())) ?? 0
+        if count == 0 {
+            await restoreGoals(showErrors: false)
+        }
+        await backupGoals(showErrors: false)
     }
 
     // MARK: Chat

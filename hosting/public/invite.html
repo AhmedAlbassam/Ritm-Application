@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رتم · Ritm invite</title>
+  <meta property="og:title" content="رتم · Ritm">
+  <meta property="og:description" content="You're invited to build your daily rhythm together. · دعوة لبناء رتمك اليومي معًا.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --a: #4f5bf2; --b: #7b4bea; --c: #b83cd8; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(140deg, var(--a), var(--b) 55%, var(--c)); color: #fff; padding: 24px;
+    }
+    .card { width: 100%; max-width: 420px; text-align: center; }
+    .logo { font-family: "El Messiri", serif; font-weight: 700; font-size: 84px; line-height: 1; margin: 0 0 8px; }
+    h1 { font-family: "El Messiri", serif; font-size: 26px; margin: 18px 0 6px; }
+    .en { direction: ltr; opacity: .9; font-size: 16px; margin: 2px 0 0; }
+    .chip { display: inline-block; margin-top: 16px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.18); font-weight: 600; }
+    .btn { display: block; margin: 26px auto 0; padding: 16px; border-radius: 999px; background: #fff; color: var(--b);
+           font-weight: 700; font-size: 18px; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+    .small { margin-top: 18px; font-size: 14px; opacity: .85; line-height: 1.6; }
+    .small a { color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="logo">رتم</p>
+    <h1 id="title-ar">دعوة إلى رتم</h1>
+    <p class="en" id="title-en">You're invited to Ritm</p>
+    <div class="chip" id="detail" hidden></div>
+    <a class="btn" id="open" href="ritm://">افتح في رتم · Open in Ritm</a>
+    <p class="small">
+      لم تثبّت رتم بعد؟ ثبّته ثم اضغط الرابط مرة أخرى.<br>
+      <span dir="ltr">Don't have Ritm yet? Install it, then tap the link again.</span>
+    </p>
+  </main>
+  <script>
+    // Paths look like /i/f/<code> (friend) or /i/c/<code> (challenge); ?n=<name>&t=<title>.
+    const parts = location.pathname.split("/").filter(Boolean);
+    const kind = parts[1], code = parts[2];
+    const params = new URLSearchParams(location.search);
+    const name = (params.get("n") || "").slice(0, 60);
+    const title = (params.get("t") || "").slice(0, 80);
+    if ((kind === "f" || kind === "c") && code && /^[a-z0-9-]{3,40}$/i.test(code)) {
+      const appLink = "ritm://invite/" + kind + "/" + encodeURIComponent(code);
+      document.getElementById("open").href = appLink;
+      if (name) {
+        // textContent keeps names from being interpreted as HTML.
+        document.getElementById("title-ar").textContent = kind === "f"
+          ? name + " يدعوك لتكونا صديقين في رتم"
+          : name + " يدعوك إلى تحدٍّ في رتم";
+        document.getElementById("title-en").textContent = kind === "f"
+          ? name + " invited you to be friends on Ritm"
+          : name + " invited you to a challenge on Ritm";
+      }
+      if (kind === "c" && title) {
+        const detail = document.getElementById("detail");
+        detail.textContent = "🏆 " + title;
+        detail.hidden = false;
+      }
+      // Try to open the app right away; the button stays as a fallback.
+      setTimeout(() => { location.href = appLink; }, 400);
+    }
+  </script>
+</body>
+</html>

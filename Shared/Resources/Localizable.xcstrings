@@ -21,6 +21,26 @@
         }
       }
     },
+    "%@ invited you to a challenge": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ يدعوك إلى تحدٍّ"
+          }
+        }
+      }
+    },
+    "%@ invited you to be friends on Ritm": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ يدعوك لتكونا صديقين في رتم"
+          }
+        }
+      }
+    },
     "%@ leads by %@": {
       "localizations": {
         "ar": {
@@ -47,6 +67,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "متبقٍ %@"
+          }
+        }
+      }
+    },
+    "%@ unlocks at Level %lld.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُفتح سمة %1$@ في المستوى %2$lld."
           }
         }
       }
@@ -723,12 +753,32 @@
         }
       }
     },
+    "Anyone with the link can join this group challenge.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لأي شخص لديه الرابط الانضمام إلى هذا التحدي."
+          }
+        }
+      }
+    },
     "App Language": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "لغة التطبيق"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر"
           }
         }
       }
@@ -789,6 +839,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "رجوع"
+          }
+        }
+      }
+    },
+    "Back Up Now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ احتياطي الآن"
+          }
+        }
+      }
+    },
+    "Backing up…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ النسخ الاحتياطي…"
           }
         }
       }
@@ -1293,6 +1363,16 @@
         }
       }
     },
+    "Cloud Backup": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ الاحتياطي السحابي"
+          }
+        }
+      }
+    },
     "Committed": {
       "localizations": {
         "ar": {
@@ -1713,6 +1793,16 @@
         }
       }
     },
+    "Desert Gold": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذهب الصحراء"
+          }
+        }
+      }
+    },
     "Developer: log in as admin (demo data)": {
       "localizations": {
         "ar": {
@@ -1779,6 +1869,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المدة والبداية"
+          }
+        }
+      }
+    },
+    "Earn badges in Achievements to level up and unlock more themes.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على الأوسمة لترتقي في المستوى وتفتح سمات جديدة."
           }
         }
       }
@@ -1883,6 +1983,16 @@
         }
       }
     },
+    "Everything is already up to date on this phone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء محدّث بالفعل على هذا الجوال."
+          }
+        }
+      }
+    },
     "Excellent effort!": {
       "localizations": {
         "ar": {
@@ -1969,6 +2079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "لأمانك، سجّل الخروج ثم ادخل مجددًا وأعد المحاولة."
+          }
+        }
+      }
+    },
+    "Forest": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغابة"
           }
         }
       }
@@ -2159,6 +2279,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "خيارات الهدف"
+          }
+        }
+      }
+    },
+    "Goals and check-ins saved to your account are added to this phone. Nothing here is deleted.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُضاف الأهداف والإنجازات المحفوظة في حسابك إلى هذا الجوال، ولن يُحذف أي شيء."
+          }
+        }
+      }
+    },
+    "Goals are backed up automatically": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُنسخ أهدافك احتياطيًا تلقائيًا"
           }
         }
       }
@@ -2433,6 +2573,26 @@
         }
       }
     },
+    "Invite friends with a link": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادعُ أصدقاءك برابط"
+          }
+        }
+      }
+    },
+    "Invite more people": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادعُ المزيد"
+          }
+        }
+      }
+    },
     "Invite your group": {
       "localizations": {
         "ar": {
@@ -2463,12 +2623,42 @@
         }
       }
     },
+    "Join Challenge": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انضم إلى التحدي"
+          }
+        }
+      }
+    },
     "Join me on Ritm and let's build our daily rhythm together! 💪": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "انضم إليّ في رتم لنبني رتمنا اليومي معًا! 💪"
+          }
+        }
+      }
+    },
+    "Join me on Ritm and let's build our daily rhythm together! 💪 Tap to add me as a friend: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انضم إليّ في رتم لنبني رتمنا اليومي معًا! 💪 اضغط لإضافتي كصديق: %@"
+          }
+        }
+      }
+    },
+    "Join my challenge “%@” on Ritm! 🏆 Tap to join: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انضم إلى تحدّيّ «%1$@» في رتم! 🏆 اضغط للانضمام: %2$@"
           }
         }
       }
@@ -2529,6 +2719,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "آخر ١٧ أسبوعًا"
+          }
+        }
+      }
+    },
+    "Last backup: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر نسخة احتياطية: %@"
           }
         }
       }
@@ -2669,6 +2869,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المستوى"
+          }
+        }
+      }
+    },
+    "Level %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستوى %lld"
           }
         }
       }
@@ -3113,12 +3323,32 @@
         }
       }
     },
+    "Not backed up yet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم النسخ الاحتياطي بعد"
+          }
+        }
+      }
+    },
     "Not connected": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "غير متصلة"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
           }
         }
       }
@@ -3189,6 +3419,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حسنًا"
+          }
+        }
+      }
+    },
+    "Ocean": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحيط"
           }
         }
       }
@@ -3523,6 +3763,16 @@
         }
       }
     },
+    "Purple": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بنفسجي"
+          }
+        }
+      }
+    },
     "Quote of the Day": {
       "localizations": {
         "ar": {
@@ -3753,12 +4003,70 @@
         }
       }
     },
+    "Restore Complete": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت الاستعادة"
+          }
+        }
+      }
+    },
     "Restore Goal": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "استعادة الهدف"
+          }
+        }
+      }
+    },
+    "Restore from Cloud": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستعادة من السحابة"
+          }
+        }
+      }
+    },
+    "Restore goals from the cloud?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة الأهداف من السحابة؟"
+          }
+        }
+      }
+    },
+    "Restored %lld goals from your account.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت استعادة الأهداف من حسابك: %lld"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Restored %lld goal from your account."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Restored %lld goals from your account."
+                }
+              }
+            }
           }
         }
       }
@@ -3893,6 +4201,16 @@
         }
       }
     },
+    "Selected": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محدد"
+          }
+        }
+      }
+    },
     "Send": {
       "localizations": {
         "ar": {
@@ -3969,6 +4287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الإعدادات"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة"
           }
         }
       }
@@ -4263,6 +4591,16 @@
         }
       }
     },
+    "Sunset": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغروب"
+          }
+        }
+      }
+    },
     "Tap to pick up to 3, in the order you want them shown.": {
       "localizations": {
         "ar": {
@@ -4369,6 +4707,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السمة"
+          }
+        }
+      }
+    },
+    "They tap it and you're instantly friends.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضغطون عليه فتصبحون أصدقاء فورًا."
+          }
+        }
+      }
+    },
+    "This invite link is no longer valid.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط الدعوة هذا لم يعد صالحًا."
           }
         }
       }
@@ -4723,6 +5091,16 @@
         }
       }
     },
+    "WhatsApp": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واتساب"
+          }
+        }
+      }
+    },
     "Widgets": {
       "localizations": {
         "ar": {
@@ -4833,6 +5211,16 @@
         }
       }
     },
+    "You joined the challenge! 🎉": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انضممت إلى التحدي! 🎉"
+          }
+        }
+      }
+    },
     "You need to be at least 13 to use Ritm.": {
       "localizations": {
         "ar": {
@@ -4863,6 +5251,16 @@
         }
       }
     },
+    "You're Level %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت في المستوى %lld"
+          }
+        }
+      }
+    },
     "You're already friends.": {
       "localizations": {
         "ar": {
@@ -4879,6 +5277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أنت أكثر التزامًا يوم %@."
+          }
+        }
+      }
+    },
+    "You're now friends with %@! 🎉": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصبحت صديقًا لـ %@! 🎉"
           }
         }
       }
@@ -4909,6 +5317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أفضل سلسلة لديك الآن %@. لا تقطعها!"
+          }
+        }
+      }
+    },
+    "Your personal goals and check-ins are saved to your account, so a new phone loses nothing. Restoring adds anything missing on this phone and never deletes.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحفظ أهدافك وإنجازاتك في حسابك، فلا تخسر شيئًا عند تغيير الجوال. الاستعادة تضيف ما ينقص هذا الجوال ولا تحذف أي شيء."
           }
         }
       }

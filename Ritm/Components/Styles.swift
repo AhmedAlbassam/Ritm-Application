@@ -24,9 +24,8 @@ extension View {
 }
 
 extension LinearGradient {
-    static let brand = LinearGradient(
-        colors: [.indigo, .purple],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
+    /// The current theme's gradient.
+    static var brand: LinearGradient {
+        LinearGradient(colors: ThemeStore.shared.theme.colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 }

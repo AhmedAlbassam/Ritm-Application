@@ -10,7 +10,7 @@ struct EmptyStateView: View {
             ZStack {
                 Circle()
                     .fill(LinearGradient(
-                        colors: [.indigo.opacity(0.15), .purple.opacity(0.15)],
+                        colors: [Color.ritmAccent.opacity(0.15), .purple.opacity(0.15)],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ))
@@ -40,7 +40,7 @@ struct EmptyStateView: View {
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
-            .tint(.indigo)
+            .tint(Color.ritmAccent)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("Or start with an idea")

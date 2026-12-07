@@ -260,6 +260,7 @@ final class FirebaseBackend: SocialBackend {
                 "members": [request.fromID, request.toID],
                 "names": [request.fromID: request.fromName, request.toID: request.toName],
                 "since": FieldValue.serverTimestamp(),
+                "requestID": request.id,
             ], forDocument: db.collection("friendships").document(Self.friendshipID(request.fromID, request.toID)))
         }
         try await batch.commit()
@@ -345,6 +346,167 @@ final class FirebaseBackend: SocialBackend {
                 "members.\(me)": FieldValue.delete(),
                 "progress.\(me)": FieldValue.delete(),
             ])
+        }
+    }
+
+    // MARK: Goal backup
+
+    private func goalsCollection(_ uid: String) -> CollectionReference {
+        db.collection("users").document(uid).collection("goals")
+    }
+
+    func fetchGoalBackups() async throws -> [GoalBackup] {
+        let me = try uid
+        do {
+            return try await goalsCollection(me).getDocuments().documents.compactMap { doc in
+                let data = doc.data()
+                guard let title = data["title"] as? String else { return nil }
+                return GoalBackup(
+                    id: doc.documentID,
+                    title: title,
+                    category: data["category"] as? String ?? GoalCategory.personal.rawValue,
+                    targetDays: data["targetDays"] as? Int ?? 30,
+                    startDay: data["startDay"] as? String ?? DayKey.string(from: .now),
+                    reminderEnabled: data["reminderEnabled"] as? Bool ?? false,
+                    reminderHour: data["reminderHour"] as? Int ?? 9,
+                    reminderMinute: data["reminderMinute"] as? Int ?? 0,
+                    isArchived: data["isArchived"] as? Bool ?? false,
+                    createdAt: (data["createdAt"] as? Timestamp)?.dateValue() ?? .now,
+                    completedDays: data["completedDays"] as? [String] ?? []
+                )
+            }
+        } catch {
+            throw Self.map(error)
+        }
+    }
+
+    func replaceGoalBackups(with backups: [GoalBackup]) async throws {
+        let me = try uid
+        let collection = goalsCollection(me)
+        do {
+            let remoteIDs = Set(try await collection.getDocuments().documents.map(\.documentID))
+            let localIDs = Set(backups.map(\.id))
+
+            // Firestore batches hold up to 500 writes.
+            var operations: [(WriteBatch) -> Void] = []
+            for backup in backups {
+                operations.append { batch in
+                    batch.setData([
+                        "title": backup.title,
+                        "category": backup.category,
+                        "targetDays": backup.targetDays,
+                        "startDay": backup.startDay,
+                        "reminderEnabled": backup.reminderEnabled,
+                        "reminderHour": backup.reminderHour,
+                        "reminderMinute": backup.reminderMinute,
+                        "isArchived": backup.isArchived,
+                        "createdAt": Timestamp(date: backup.createdAt),
+                        "completedDays": backup.completedDays,
+                        "updatedAt": FieldValue.serverTimestamp(),
+                    ], forDocument: collection.document(backup.id))
+                }
+            }
+            for removed in remoteIDs.subtracting(localIDs) {
+                operations.append { batch in batch.deleteDocument(collection.document(removed)) }
+            }
+            for start in stride(from: 0, to: operations.count, by: 450) {
+                let batch = db.batch()
+                operations[start..<min(start + 450, operations.count)].forEach { $0(batch) }
+                try await batch.commit()
+            }
+        } catch {
+            throw Self.map(error)
+        }
+    }
+
+    // MARK: Invites
+
+    func friendInviteCode() async throws -> String {
+        let me = try uid
+        let userRef = db.collection("users").document(me)
+        if let existing = try await userRef.getDocument().data()?["inviteCode"] as? String, !existing.isEmpty {
+            return existing
+        }
+        let code = InviteLinkBuilder.randomCode()
+        let batch = db.batch()
+        batch.setData([
+            "kind": Invite.Kind.friend.rawValue,
+            "ownerID": me,
+            "ownerName": myName,
+            "createdAt": FieldValue.serverTimestamp(),
+        ], forDocument: db.collection("invites").document(code))
+        batch.setData(["inviteCode": code], forDocument: userRef, merge: true)
+        try await batch.commit()
+        return code
+    }
+
+    func challengeInviteCode(for challenge: Challenge) async throws -> String {
+        let me = try uid
+        if let existing = challenge.inviteCode, !existing.isEmpty { return existing }
+        let code = InviteLinkBuilder.randomCode()
+        let batch = db.batch()
+        batch.setData([
+            "kind": Invite.Kind.challenge.rawValue,
+            "ownerID": me,
+            "ownerName": myName,
+            "challengeID": challenge.id,
+            "title": challenge.title,
+            "category": challenge.category.rawValue,
+            "durationDays": challenge.durationDays,
+            "createdAt": FieldValue.serverTimestamp(),
+        ], forDocument: db.collection("invites").document(code))
+        batch.updateData(["inviteCode": code], forDocument: db.collection("challenges").document(challenge.id))
+        try await batch.commit()
+        return code
+    }
+
+    func fetchInvite(code: String) async throws -> Invite {
+        let snapshot: DocumentSnapshot
+        do {
+            snapshot = try await db.collection("invites").document(code).getDocument()
+        } catch {
+            throw Self.map(error)
+        }
+        guard let data = snapshot.data(),
+              let kind = Invite.Kind(rawValue: data["kind"] as? String ?? ""),
+              let ownerID = data["ownerID"] as? String
+        else { throw BackendError.inviteNotFound }
+        return Invite(
+            code: code,
+            kind: kind,
+            ownerID: ownerID,
+            ownerName: data["ownerName"] as? String ?? "",
+            challengeID: data["challengeID"] as? String,
+            challengeTitle: data["title"] as? String,
+            challengeCategory: GoalCategory(rawValue: data["category"] as? String ?? ""),
+            challengeDays: data["durationDays"] as? Int
+        )
+    }
+
+    func acceptInvite(_ invite: Invite) async throws {
+        let me = try uid
+        do {
+            switch invite.kind {
+            case .friend:
+                if invite.ownerID == me { throw BackendError.cannotAddYourself }
+                let ref = db.collection("friendships").document(Self.friendshipID(me, invite.ownerID))
+                if try await ref.getDocument().exists { throw BackendError.alreadyFriends }
+                try await ref.setData([
+                    "members": [invite.ownerID, me],
+                    "names": [invite.ownerID: invite.ownerName, me: myName],
+                    "since": FieldValue.serverTimestamp(),
+                    "inviteCode": invite.code,
+                ])
+            case .challenge:
+                guard let challengeID = invite.challengeID else { throw BackendError.inviteNotFound }
+                try await db.collection("challenges").document(challengeID).updateData([
+                    "memberIds": FieldValue.arrayUnion([me]),
+                    "members.\(me)": ["name": myName, "state": ChallengeMember.State.joined.rawValue],
+                    "progress.\(me)": [String](),
+                ])
+            }
+        } catch {
+            throw Self.map(error)
         }
     }
 
@@ -464,7 +626,8 @@ final class FirebaseBackend: SocialBackend {
             startDate: startDate.startOfDay,
             durationDays: duration,
             members: members,
-            createdAt: (data["createdAt"] as? Timestamp)?.dateValue() ?? .now
+            createdAt: (data["createdAt"] as? Timestamp)?.dateValue() ?? .now,
+            inviteCode: data["inviteCode"] as? String
         )
     }
 

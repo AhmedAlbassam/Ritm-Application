@@ -18,6 +18,9 @@ Create goals across areas of life, set a target number of days, get a daily remi
 - **Accounts:** a step-by-step sign-up (name, age, email, phone, password with a strength meter), log in, password reset, log out and delete account.
 - **Profiles:** profile photo (cropped and compressed to about 30 KB, stored in Firestore, so no paid Firebase Storage is needed), a bio, a favorite habit, and up to 3 showcase badges.
 - **Team chat:** a live chat in every challenge, with one-tap cheers (🔥💪👏…) that appear in each reader's own language, short messages, and a "new" dot on the challenge page.
+- **Invite links:** share a link on WhatsApp (or anywhere) that opens Ritm and instantly makes you friends, or joins a group challenge.
+- **Themes:** Purple, Ocean, Sunset, Forest and Desert Gold recolor the whole app and the widgets. Sunset, Forest and Desert Gold unlock at Achievement levels 2, 3 and 4.
+- **Cloud backup:** personal goals and every check-in are backed up to your account automatically. Logging in on a new phone brings them back.
 - **Friends:** find people by exact email or phone, send and accept requests, and challenge a friend in one tap.
 - **Challenges:** 1 vs 1 or group challenges with live leaderboards, a head-to-head scoreboard, and a group letter grade. When a challenge ends, a results board shows the winner on an animated podium, with confetti and a shareable image.
 
@@ -53,6 +56,22 @@ Online features use **Firebase** (free plan). Until it's connected, the login sc
 4. Go to **Build ▸ Authentication ▸ Get started ▸ Email/Password** and turn on **Enable**.
 5. Go to **Build ▸ Firestore Database ▸ Create database**, pick **production mode** and a nearby location. Then open the **Rules** tab, paste the contents of `firestore.rules` from this repo, and choose **Publish**.
 6. Run `xcodegen generate` and build. The first build downloads the Firebase package, which takes a few minutes.
+7. **Invite links and rules (Firebase Hosting, free).** Install the Firebase command-line tool once, then deploy the invite page and the security rules. Do this again whenever `firestore.rules` changes:
+   ```bash
+   npm install -g firebase-tools
+   ```
+   ```bash
+   firebase login
+   ```
+   ```bash
+   firebase use --add
+   ```
+   ```bash
+   firebase deploy --only hosting,firestore:rules
+   ```
+   Invite links then look like `https://<your-project-id>.web.app/i/f/<code>`. Without Hosting, the app shares `ritm://` links instead, which only work where the app is already installed and the chat app makes them tappable.
+
+**Testing invite links in the Simulator** (demo admin login): run `xcrun simctl openurl booted "ritm://invite/f/noura"` for a friend invite, or `xcrun simctl openurl booted "ritm://invite/c/water"` for a group challenge invite.
 
 **How data is stored:**
 - Private details (email, phone, age) are readable only by their owner.

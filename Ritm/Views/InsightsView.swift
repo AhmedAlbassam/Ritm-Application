@@ -81,7 +81,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Insights", systemImage: "lightbulb.fill")
                 .font(.ritm(.headline, weight: .semibold))
-                .foregroundStyle(.indigo)
+                .foregroundStyle(Color.ritmAccent)
             ForEach(messages) { message in
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: message.icon)
@@ -123,7 +123,7 @@ struct InsightsView: View {
                     x: .value("Date", point.date, unit: report.range == .year ? .month : .day),
                     y: .value("Check-ins", point.checkIns)
                 )
-                .foregroundStyle(LinearGradient(colors: [.indigo, .purple], startPoint: .bottom, endPoint: .top))
+                .foregroundStyle(LinearGradient(colors: Color.ritmGradientColors, startPoint: .bottom, endPoint: .top))
                 .cornerRadius(report.range == .month ? 3 : 6)
             }
             .chartXAxis {
@@ -206,7 +206,7 @@ struct InsightsView: View {
         guard let intensity, intensity > 0 else {
             return Color(.systemFill).opacity(intensity == nil ? 0.4 : 1)
         }
-        return Color.indigo.opacity(0.25 + 0.75 * intensity)
+        return Color.ritmAccent.opacity(0.25 + 0.75 * intensity)
     }
 
     private func weekdayCard(_ report: InsightsReport) -> some View {
@@ -232,14 +232,14 @@ struct InsightsView: View {
                             VStack {
                                 Spacer(minLength: 0)
                                 Capsule()
-                                    .fill(isBest ? AnyShapeStyle(LinearGradient.brand) : AnyShapeStyle(Color.indigo.opacity(0.25)))
+                                    .fill(isBest ? AnyShapeStyle(LinearGradient.brand) : AnyShapeStyle(Color.ritmAccent.opacity(0.25)))
                                     .frame(height: max(6, proxy.size.height * day.rate))
                             }
                         }
                         .frame(height: 90)
                         Text(day.symbol)
                             .font(.caption.weight(isBest ? .bold : .regular))
-                            .foregroundStyle(isBest ? Color.indigo : Color.secondary)
+                            .foregroundStyle(isBest ? Color.ritmAccent : Color.secondary)
                     }
                     .frame(maxWidth: .infinity)
                 }

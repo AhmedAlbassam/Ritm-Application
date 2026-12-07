@@ -151,5 +151,6 @@ enum AppEvents {
         try? context.save()
         WidgetCenter.shared.reloadAllTimelines()
         CelebrationCenter.shared.evaluate(in: context)
+        SessionStore.shared.scheduleGoalBackup()
     }
 }

@@ -10,6 +10,18 @@ service cloud.firestore {
     // Private profile: name, email, phone, age. Only the owner can read or write it.
     match /users/{uid} {
       allow read, write: if signedIn() && me() == uid;
+
+      // Cloud backup of personal goals and check-ins.
+      match /goals/{goalID} {
+        allow read, write: if signedIn() && me() == uid;
+      }
+    }
+
+    // Invite links. Codes are random; anyone signed in who has a link can read it.
+    match /invites/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerID == me();
+      allow delete: if signedIn() && resource.data.ownerID == me();
     }
 
     // Public profile: name, bio, favorite habit, showcase badges, small photo,
@@ -30,17 +42,35 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.fromID == me() || resource.data.toID == me());
     }
 
+    // A friendship can only be created by accepting a friend request sent to you,
+    // or by opening someone's friend invite link.
     match /friendships/{id} {
       allow read, delete: if signedIn() && me() in resource.data.members;
       allow create: if signedIn() && me() in request.resource.data.members
-                    && request.resource.data.members.size() == 2;
+                    && request.resource.data.members.size() == 2
+                    && (
+                      ('requestID' in request.resource.data
+                        && get(/databases/$(database)/documents/friendRequests/$(request.resource.data.requestID)).data.toID == me()
+                        && get(/databases/$(database)/documents/friendRequests/$(request.resource.data.requestID)).data.fromID in request.resource.data.members)
+                      || ('inviteCode' in request.resource.data
+                        && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.kind == 'friend'
+                        && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.ownerID in request.resource.data.members)
+                    );
     }
 
     match /challenges/{id} {
       allow read: if signedIn() && me() in resource.data.memberIds;
       allow create: if signedIn() && request.resource.data.creatorID == me()
                     && me() in request.resource.data.memberIds;
-      allow update: if signedIn() && me() in resource.data.memberIds;
+      // Members can update. Anyone else may only add themselves to a group challenge
+      // that has an invite link.
+      allow update: if signedIn() && (
+        me() in resource.data.memberIds
+        || ('inviteCode' in resource.data
+            && resource.data.type == 'group'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'members', 'progress'])
+            && request.resource.data.memberIds.toSet().difference(resource.data.memberIds.toSet()) == [me()].toSet())
+      );
       allow delete: if signedIn() && resource.data.creatorID == me();
 
       // Team chat: only members of the challenge can read or post.

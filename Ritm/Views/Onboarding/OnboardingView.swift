@@ -84,7 +84,7 @@ struct OnboardingView: View {
                             .padding(7)
                         Image(systemName: "arrow.right")
                             .font(.title3.weight(.bold))
-                            .foregroundStyle(.indigo)
+                            .foregroundStyle(Color.ritmAccent)
                             .flipsForRightToLeftLayoutDirection(true)
                     }
                     .frame(width: 72, height: 72)
@@ -96,7 +96,7 @@ struct OnboardingView: View {
             Button(action: finish) {
                 HStack(spacing: 8) {
                     if isFinishing {
-                        ProgressView().tint(.indigo)
+                        ProgressView().tint(Color.ritmAccent)
                     } else {
                         if selected.isEmpty {
                             Text("Skip for now")
@@ -107,7 +107,7 @@ struct OnboardingView: View {
                     }
                 }
                 .font(.ritm(.headline))
-                .foregroundStyle(.indigo)
+                .foregroundStyle(Color.ritmAccent)
                 .frame(maxWidth: .infinity)
                 .frame(height: 56)
                 .background(.white, in: Capsule())
@@ -418,7 +418,7 @@ private struct FriendsPage: View {
                     .fill(.white.opacity(isWinner ? 0.9 : 0.5))
                 Text(score, format: .number)
                     .font(.system(size: 22, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.indigo)
+                    .foregroundStyle(Color.ritmAccent)
                     .padding(.top, 8)
                     .opacity(step >= 2 ? 1 : 0)
             }

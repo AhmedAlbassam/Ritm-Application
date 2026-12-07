@@ -13,11 +13,7 @@ struct AnimatedAuthBackground: View {
     var body: some View {
         GeometryReader { proxy in
             ZStack {
-                LinearGradient(
-                    colors: [Color(red: 0.28, green: 0.30, blue: 0.92), Color(red: 0.50, green: 0.27, blue: 0.90), Color(red: 0.78, green: 0.25, blue: 0.78)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+                LinearGradient(colors: Color.ritmGradientColors, startPoint: .topLeading, endPoint: .bottomTrailing)
 
                 Circle()
                     .fill(Color.cyan.opacity(0.45))
@@ -82,7 +78,7 @@ struct AuthTextField<Field: Hashable>: View {
 
     private var borderColor: Color {
         if showsError { return .red }
-        if isFocused { return .indigo }
+        if isFocused { return Color.ritmAccent }
         if state.isValid { return .green.opacity(0.6) }
         return Color(.separator).opacity(0.5)
     }
@@ -92,7 +88,7 @@ struct AuthTextField<Field: Hashable>: View {
             HStack(spacing: 12) {
                 Image(systemName: icon)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(isFocused ? Color.indigo : Color.secondary)
+                    .foregroundStyle(isFocused ? Color.ritmAccent : Color.secondary)
                     .frame(width: 22)
                     .symbolEffect(.bounce, value: isFocused)
 
@@ -136,7 +132,7 @@ struct AuthTextField<Field: Hashable>: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(borderColor, lineWidth: isFocused || showsError ? 2 : 1)
             )
-            .shadow(color: isFocused ? Color.indigo.opacity(0.25) : .clear, radius: 10, y: 4)
+            .shadow(color: isFocused ? Color.ritmAccent.opacity(0.25) : .clear, radius: 10, y: 4)
 
             if showsError, let message = state.message {
                 Label(message, systemImage: "exclamationmark.circle.fill")
@@ -184,7 +180,7 @@ struct PrimaryButton: View {
             .frame(maxWidth: .infinity)
             .frame(height: 54)
             .background(Capsule().fill(LinearGradient.brand).opacity(isEnabled ? 1 : 0.45))
-            .shadow(color: .indigo.opacity(isEnabled ? 0.35 : 0), radius: 12, y: 6)
+            .shadow(color: Color.ritmAccent.opacity(isEnabled ? 0.35 : 0), radius: 12, y: 6)
         }
         .buttonStyle(PressableButtonStyle(scale: 0.97))
         .disabled(!isEnabled || isLoading)

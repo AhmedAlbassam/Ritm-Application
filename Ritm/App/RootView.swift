@@ -39,7 +39,7 @@ struct RootView: View {
                 .tabItem { Label("Achievements", systemImage: "trophy.fill") }
                 .tag(RootTab.achievements)
         }
-        .tint(.indigo)
+        .tint(Color.ritmAccent)
         .environment(\.profilePhotos, session.photoImages)
         .overlay {
             if let celebration = celebrations.current {
@@ -71,6 +71,10 @@ struct RootView: View {
         } message: {
             Text(session.errorMessage ?? "")
         }
+        .sheet(item: Binding(get: { session.pendingInvite }, set: { session.pendingInvite = $0 })) { incoming in
+            InviteSheet(incoming: incoming)
+                .presentationDetents([.large])
+        }
         .task {
             celebrations.evaluate(in: modelContext)
         }
@@ -79,6 +83,8 @@ struct RootView: View {
             // Picks up check-ins made from widgets while the app was in the background.
             store.reloadIfChangedExternally()
             celebrations.evaluate(in: modelContext)
+            // Check-ins made from widgets also get backed up.
+            session.scheduleGoalBackup()
             Task { await session.refresh() }
         }
     }

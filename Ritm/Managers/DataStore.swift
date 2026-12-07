@@ -24,6 +24,7 @@ final class DataStore {
         loadedAt = Date.now.timeIntervalSince1970
         generation += 1
         NotificationManager.shared.configure(with: container)
+        SessionStore.shared.attach(container)
     }
 
     private static func makeContainer() -> ModelContainer {

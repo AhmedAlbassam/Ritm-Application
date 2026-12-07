@@ -137,7 +137,7 @@ struct EditProfileView: View {
                     .font(.subheadline.weight(.semibold))
                 }
             }
-            .tint(.indigo)
+            .tint(Color.ritmAccent)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
@@ -246,7 +246,7 @@ struct EditProfileView: View {
                                                 .font(.caption2.weight(.heavy))
                                                 .foregroundStyle(.white)
                                                 .frame(width: 22, height: 22)
-                                                .background(Color.indigo, in: Circle())
+                                                .background(Color.ritmAccent, in: Circle())
                                                 .overlay(Circle().strokeBorder(.white, lineWidth: 2))
                                                 .transition(.scale)
                                         }
@@ -261,11 +261,11 @@ struct EditProfileView: View {
                             .padding(.vertical, 10)
                             .background(
                                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .fill(order != nil ? Color.indigo.opacity(0.12) : Color(.secondarySystemGroupedBackground))
+                                    .fill(order != nil ? Color.ritmAccent.opacity(0.12) : Color(.secondarySystemGroupedBackground))
                             )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .strokeBorder(order != nil ? Color.indigo : .clear, lineWidth: 2)
+                                    .strokeBorder(order != nil ? Color.ritmAccent : .clear, lineWidth: 2)
                             )
                         }
                         .buttonStyle(PressableButtonStyle(scale: 0.94))

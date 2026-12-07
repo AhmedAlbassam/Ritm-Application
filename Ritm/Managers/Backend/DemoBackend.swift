@@ -26,6 +26,7 @@ final class DemoBackend: SocialBackend {
         var profiles: [String: PublicProfile]
         /// Optional so saved demo data from before chat existed still loads.
         var chats: [String: [ChatMessage]]?
+        var goalBackups: [GoalBackup]?
     }
 
     private static let stateVersion = 2
@@ -209,6 +210,96 @@ final class DemoBackend: SocialBackend {
         change(&challenge)
         state.challenges[index] = challenge
         save()
+    }
+
+    // MARK: Goal backup
+
+    func fetchGoalBackups() async throws -> [GoalBackup] {
+        try await Task.sleep(for: .milliseconds(500))
+        return state.goalBackups ?? []
+    }
+
+    func replaceGoalBackups(with backups: [GoalBackup]) async throws {
+        try await Task.sleep(for: .milliseconds(500))
+        state.goalBackups = backups
+        save()
+    }
+
+    // MARK: Invites
+
+    func friendInviteCode() async throws -> String { "admin" }
+
+    func challengeInviteCode(for challenge: Challenge) async throws -> String {
+        if let code = challenge.inviteCode { return code }
+        let code = InviteLinkBuilder.randomCode()
+        update(challenge.id) { $0.inviteCode = code }
+        return code
+    }
+
+    /// Demo codes: a demo person's first name for a friend invite (e.g. "noura"),
+    /// "water" for a group challenge invite, or a code you created yourself.
+    func fetchInvite(code: String) async throws -> Invite {
+        try await Task.sleep(for: .milliseconds(400))
+        let lowered = code.lowercased()
+        if lowered == "admin" { throw BackendError.cannotAddYourself }
+        if let user = state.directory.first(where: { $0.name.lowercased() == lowered || $0.id == lowered }) {
+            return Invite(code: code, kind: .friend, ownerID: user.id, ownerName: user.name)
+        }
+        if lowered == "water" {
+            return Invite(
+                code: code, kind: .challenge, ownerID: "demo-noura", ownerName: "Noura",
+                challengeID: "demo-water", challengeTitle: String(localized: "Drink 8 glasses of water"),
+                challengeCategory: .health, challengeDays: 14
+            )
+        }
+        if let challenge = state.challenges.first(where: { $0.inviteCode == code }) {
+            return Invite(
+                code: code, kind: .challenge, ownerID: challenge.creatorID,
+                ownerName: challenge.member(challenge.creatorID)?.name ?? "",
+                challengeID: challenge.id, challengeTitle: challenge.title,
+                challengeCategory: challenge.category, challengeDays: challenge.durationDays
+            )
+        }
+        throw BackendError.inviteNotFound
+    }
+
+    func acceptInvite(_ invite: Invite) async throws {
+        switch invite.kind {
+        case .friend:
+            if state.friends.contains(where: { $0.id == invite.ownerID }) { throw BackendError.alreadyFriends }
+            state.friends.append(Friend(id: invite.ownerID, name: invite.ownerName, since: .now))
+            save()
+        case .challenge:
+            guard let challengeID = invite.challengeID else { throw BackendError.inviteNotFound }
+            if let index = state.challenges.firstIndex(where: { $0.id == challengeID }) {
+                var challenge = state.challenges[index]
+                if let memberIndex = challenge.members.firstIndex(where: { $0.id == me }) {
+                    challenge.members[memberIndex].state = .joined
+                } else {
+                    challenge.members.append(ChallengeMember(id: me, name: state.me.name, state: .joined, checkIns: []))
+                }
+                state.challenges[index] = challenge
+            } else {
+                // The sample "water" challenge from Noura, started today.
+                state.challenges.append(Challenge(
+                    id: challengeID,
+                    title: invite.challengeTitle ?? "",
+                    category: invite.challengeCategory ?? .health,
+                    type: .group,
+                    creatorID: invite.ownerID,
+                    startDate: Date.now.startOfDay,
+                    durationDays: invite.challengeDays ?? 14,
+                    members: [
+                        ChallengeMember(id: invite.ownerID, name: invite.ownerName, state: .joined, checkIns: []),
+                        ChallengeMember(id: "demo-faisal", name: "Faisal", state: .joined, checkIns: []),
+                        ChallengeMember(id: me, name: state.me.name, state: .joined, checkIns: []),
+                    ],
+                    createdAt: .now,
+                    inviteCode: invite.code
+                ))
+            }
+            save()
+        }
     }
 
     // MARK: Chat
