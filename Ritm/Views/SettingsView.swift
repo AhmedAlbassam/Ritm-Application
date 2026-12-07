@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var confirmSignOut = false
     @State private var confirmDelete = false
     @State private var isDeleting = false
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = true
 
     private var currentLanguageName: String {
         let code = Bundle.main.preferredLocalizations.first ?? "en"
@@ -29,7 +30,7 @@ struct SettingsView: View {
                             .overlay(RitmLogo(height: 34))
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Ritm")
-                                .font(.title3.weight(.bold))
+                                .font(.ritm(.title3))
                             Text("Build your daily rhythm")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
@@ -44,7 +45,7 @@ struct SettingsView: View {
                             AvatarView(name: user.name, id: user.id, size: 48)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(user.name)
-                                    .font(.headline)
+                                    .font(.ritm(.headline, weight: .semibold))
                                 if session.isDemo {
                                     Text("Demo account")
                                         .font(.caption.weight(.semibold))
@@ -142,6 +143,12 @@ struct SettingsView: View {
                         }
                     }
                     LabeledContent("Version", value: appVersion)
+                    Button {
+                        dismiss()
+                        hasCompletedOnboarding = false
+                    } label: {
+                        Label("Replay Intro", systemImage: "play.circle.fill")
+                    }
                 } header: {
                     Text("About")
                 } footer: {

@@ -43,7 +43,7 @@ struct DailySummaryCard: View {
                     .textCase(.uppercase)
                     .opacity(0.8)
                 Text(headline)
-                    .font(.title3.weight(.bold))
+                    .font(.ritm(.title3))
                     .contentTransition(.numericText())
                     .fixedSize(horizontal: false, vertical: true)
                 Text(message)

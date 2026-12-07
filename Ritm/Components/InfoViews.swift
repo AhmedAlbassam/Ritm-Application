@@ -16,7 +16,7 @@ struct StatTile: View {
                 .background(color.opacity(0.14), in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(value)
-                    .font(.title3.weight(.bold))
+                    .font(.ritm(.title3))
                     .contentTransition(.numericText())
                 Text(title)
                     .font(.caption.weight(.medium))

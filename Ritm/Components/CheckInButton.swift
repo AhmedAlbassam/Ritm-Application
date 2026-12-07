@@ -14,7 +14,7 @@ struct CheckInButton: View {
                 Circle()
                     .strokeBorder(color.opacity(isCompleted ? 0 : 0.35), style: StrokeStyle(lineWidth: 2, dash: isCompleted ? [] : [4, 4]))
                 Image(systemName: "checkmark")
-                    .font(.title3.weight(.heavy))
+                    .font(.ritm(.title3, weight: .heavy))
                     .foregroundStyle(isCompleted ? Color.white : color.opacity(0.45))
                     .scaleEffect(isCompleted ? 1.1 : 0.9)
                     .symbolEffect(.bounce, value: isCompleted)

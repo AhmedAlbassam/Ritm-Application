@@ -31,7 +31,7 @@ struct QuoteOfTheDayCard: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(quote.text)
-                    .font(.system(.subheadline, design: .serif).weight(.semibold))
+                    .font(.ritm(.subheadline, weight: .semibold, design: .serif))
                     .foregroundStyle(.white)
                     .lineLimit(isExpanded ? nil : 2)
                     .fixedSize(horizontal: false, vertical: true)

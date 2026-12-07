@@ -79,7 +79,7 @@ struct CreateChallengeView: View {
                 .frame(width: 22, height: 22)
                 .background(LinearGradient.brand, in: Circle())
             Text(title)
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
         }
     }
 
@@ -102,7 +102,7 @@ struct CreateChallengeView: View {
                                 .font(.system(size: 30, weight: .semibold))
                                 .symbolEffect(.bounce, value: selected)
                             Text(type.title)
-                                .font(.headline)
+                                .font(.ritm(.headline, weight: .semibold))
                             Text(type.subtitle)
                                 .font(.caption)
                                 .multilineTextAlignment(.center)

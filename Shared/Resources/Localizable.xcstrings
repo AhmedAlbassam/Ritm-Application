@@ -863,6 +863,16 @@
         }
       }
     },
+    "Better together": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معًا أفضل"
+          }
+        }
+      }
+    },
     "Bio": {
       "localizations": {
         "ar": {
@@ -879,6 +889,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "برونزي"
+          }
+        }
+      }
+    },
+    "Build habits that stick": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابنِ عادات تدوم"
           }
         }
       }
@@ -1013,6 +1033,16 @@
         }
       }
     },
+    "Challenge friends 1 vs 1 or as a group, cheer each other on, and see who keeps the rhythm.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحدَّ أصدقاءك فرديًا أو كمجموعة، وشجّعوا بعضكم، وشاهدوا من يحافظ على الرتم."
+          }
+        }
+      }
+    },
     "Challenge in Progress": {
       "localizations": {
         "ar": {
@@ -1123,6 +1153,16 @@
         }
       }
     },
+    "Check in each day, watch your streaks grow, and earn badges along the way.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل إنجازك كل يوم، وشاهد سلسلتك تكبر، واحصد الأوسمة في الطريق."
+          }
+        }
+      }
+    },
     "Check in for today": {
       "localizations": {
         "ar": {
@@ -1219,6 +1259,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختر صورة للملف الشخصي"
+          }
+        }
+      }
+    },
+    "Choose up to 3 to start with. You can change them anytime.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر حتى ٣ أهداف لتبدأ بها، ويمكنك تغييرها في أي وقت."
           }
         }
       }
@@ -1873,6 +1923,16 @@
         }
       }
     },
+    "Find your rhythm": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتشف رتمك"
+          }
+        }
+      }
+    },
     "Fine-tune": {
       "localizations": {
         "ar": {
@@ -2483,6 +2543,16 @@
         }
       }
     },
+    "Learn 5 new words": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعلّم ٥ كلمات جديدة"
+          }
+        }
+      }
+    },
     "Learning": {
       "localizations": {
         "ar": {
@@ -2719,6 +2789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يحدد الهدف كمنجز أو غير منجز لليوم."
+          }
+        }
+      }
+    },
+    "Meditate for 10 minutes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التأمل لمدة ١٠ دقائق"
           }
         }
       }
@@ -2993,6 +3073,16 @@
         }
       }
     },
+    "No phone for the first hour": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون جوال في أول ساعة"
+          }
+        }
+      }
+    },
     "No takeout spending": {
       "localizations": {
         "ar": {
@@ -3123,6 +3213,16 @@
         }
       }
     },
+    "Omar": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمر"
+          }
+        }
+      }
+    },
     "One Week Strong": {
       "localizations": {
         "ar": {
@@ -3199,6 +3299,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "معاينة"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحة %1$lld من %2$lld"
           }
         }
       }
@@ -3339,6 +3449,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختر حتى ٣ أوسمة حصلت عليها لتعرضها لأصدقائك."
+          }
+        }
+      }
+    },
+    "Pick your first goals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر أهدافك الأولى"
           }
         }
       }
@@ -3543,6 +3663,16 @@
         }
       }
     },
+    "Remind me every day at 9:00 AM": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني كل يوم الساعة ٩:٠٠ صباحًا"
+          }
+        }
+      }
+    },
     "Reminder": {
       "localizations": {
         "ar": {
@@ -3589,6 +3719,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إزالة %@ من أصدقائك؟"
+          }
+        }
+      }
+    },
+    "Replay Intro": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة عرض المقدمة"
           }
         }
       }
@@ -3663,12 +3803,32 @@
         }
       }
     },
+    "Sara": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سارة"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "حفظ"
+          }
+        }
+      }
+    },
+    "Save a little every day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادّخر القليل كل يوم"
           }
         }
       }
@@ -3913,6 +4073,46 @@
         }
       }
     },
+    "Skip": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطٍّ"
+          }
+        }
+      }
+    },
+    "Skip for now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطَّ الآن"
+          }
+        }
+      }
+    },
+    "Sleep before 11 PM": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم قبل ١١ مساءً"
+          }
+        }
+      }
+    },
+    "Small daily habits create big changes. Ritm helps you build them, one day at a time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العادات اليومية الصغيرة تصنع تغييرًا كبيرًا. رتم يساعدك على بنائها، يومًا بعد يوم."
+          }
+        }
+      }
+    },
     "Small daily wins add up. Choose a goal, pick how many days, and get a friendly nudge every day.": {
       "localizations": {
         "ar": {
@@ -3949,6 +4149,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ابدأ التحدي"
+          }
+        }
+      }
+    },
+    "Start my journey": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ رحلتي"
           }
         }
       }
@@ -4709,6 +4919,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تبقى أهدافك الشخصية على هذا الجهاز."
+          }
+        }
+      }
+    },
+    "day streak": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم متتالٍ"
           }
         }
       }

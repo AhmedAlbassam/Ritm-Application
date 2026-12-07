@@ -75,7 +75,7 @@ struct CelebrationOverlay: View {
 
                 VStack(spacing: 10) {
                     Text(celebration.title)
-                        .font(.system(.largeTitle, design: .rounded).weight(.heavy))
+                        .font(.ritm(.largeTitle, weight: .heavy, design: .rounded))
                         .multilineTextAlignment(.center)
                     Text(celebration.message)
                         .font(.body.weight(.medium))
@@ -92,7 +92,7 @@ struct CelebrationOverlay: View {
                 VStack(spacing: 12) {
                     ShareCardButton(content: ShareCardContent(celebration: celebration)) {
                         Label("Share with Friends", systemImage: "square.and.arrow.up")
-                            .font(.headline)
+                            .font(.ritm(.headline, weight: .semibold))
                             .foregroundStyle(celebration.colors.first ?? .indigo)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
@@ -101,7 +101,7 @@ struct CelebrationOverlay: View {
 
                     Button(action: onDismiss) {
                         Text("Continue")
-                            .font(.headline)
+                            .font(.ritm(.headline, weight: .semibold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)

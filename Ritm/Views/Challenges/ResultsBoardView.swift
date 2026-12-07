@@ -48,10 +48,10 @@ struct ResultsBoardView: View {
                             .tracking(2)
                             .opacity(0.8)
                         Text(headline)
-                            .font(.system(.largeTitle, design: .rounded).weight(.heavy))
+                            .font(.ritm(.largeTitle, weight: .heavy, design: .rounded))
                             .multilineTextAlignment(.center)
                         Text(challenge.title)
-                            .font(.headline)
+                            .font(.ritm(.headline, weight: .semibold))
                             .opacity(0.85)
                     }
                     .foregroundStyle(.white)
@@ -74,7 +74,7 @@ struct ResultsBoardView: View {
                         VStack(spacing: 12) {
                             ShareCardButton(content: shareContent) {
                                 Label("Share Results", systemImage: "square.and.arrow.up")
-                                    .font(.headline)
+                                    .font(.ritm(.headline, weight: .semibold))
                                     .foregroundStyle(.indigo)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 16)
@@ -84,7 +84,7 @@ struct ResultsBoardView: View {
                                 dismiss()
                             } label: {
                                 Text("Close")
-                                    .font(.headline)
+                                    .font(.ritm(.headline, weight: .semibold))
                                     .foregroundStyle(.white)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 14)

@@ -104,7 +104,7 @@ struct TodayView: View {
         if !completed.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 Label("Completed Challenges", systemImage: "trophy.fill")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .padding(.top, 8)
                 ForEach(completed) { goal in
@@ -123,7 +123,7 @@ struct TodayView: View {
                 .font(.largeTitle)
                 .foregroundStyle(viewModel.selectedCategory?.color ?? .secondary)
             Text("No goals in \(viewModel.selectedCategory?.title ?? "") yet")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
             Button("Add a Goal") {
                 viewModel.addGoalRequest = AddGoalRequest()
             }

@@ -98,7 +98,7 @@ struct ChallengesView: View {
     private func section<Content: View>(_ title: LocalizedStringKey, icon: String, color: Color, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Label(title, systemImage: icon)
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
                 .foregroundStyle(color)
             content()
         }
@@ -116,7 +116,7 @@ struct ChallengesView: View {
                     .symbolEffect(.pulse)
             }
             Text("Challenge Your Friends")
-                .font(.title2.weight(.bold))
+                .font(.ritm(.title2))
             Text("Pick a habit, invite a friend for a 1 vs 1 or a whole group, and see who keeps the rhythm best.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -164,7 +164,7 @@ struct ChallengeCard: View {
                 }
 
                 Text(challenge.title)
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
@@ -258,7 +258,7 @@ private struct InvitationCard: View {
                     Text("\(inviterName) challenged you!")
                         .font(.subheadline.weight(.bold))
                     Text(challenge.title)
-                        .font(.headline)
+                        .font(.ritm(.headline, weight: .semibold))
                     Text("\(challenge.type.title) · \(challenge.durationDays.daysLabel) · starts \(challenge.startDate.formatted(.dateTime.month(.abbreviated).day()))")
                         .font(.caption)
                         .foregroundStyle(.secondary)

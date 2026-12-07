@@ -49,6 +49,9 @@ targets:
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, ar]
         RitmAppGroupID: $(APP_GROUP_ID)
+        UIAppFonts:
+          - ElMessiri-SemiBold.ttf
+          - ElMessiri-Bold.ttf
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

@@ -179,7 +179,7 @@ struct PrimaryButton: View {
                     }
                 }
             }
-            .font(.headline)
+            .font(.ritm(.headline, weight: .semibold))
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 54)

@@ -53,7 +53,7 @@ struct ChallengeChatView: View {
             ToolbarItem(placement: .principal) {
                 VStack(spacing: 0) {
                     Text("Team Chat")
-                        .font(.headline)
+                        .font(.ritm(.headline, weight: .semibold))
                     Text(challenge.title)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -130,7 +130,7 @@ struct ChallengeChatView: View {
             Text("👋")
                 .font(.system(size: 54))
             Text("Say hi to your team!")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
             Text("Send a cheer below or write a message to get things going.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -196,7 +196,7 @@ struct ChallengeChatView: View {
 
                 Button(action: sendText) {
                     Image(systemName: "arrow.up")
-                        .font(.headline.weight(.bold))
+                        .font(.ritm(.headline))
                         .foregroundStyle(.white)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(LinearGradient.brand).opacity(trimmedDraft.isEmpty ? 0.35 : 1))
@@ -427,7 +427,7 @@ struct TeamChatCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack {
                         Text("Team Chat")
-                            .font(.headline)
+                            .font(.ritm(.headline, weight: .semibold))
                             .foregroundStyle(.primary)
                         if hasUnread {
                             Text("New")

@@ -148,7 +148,7 @@ struct EditProfileView: View {
     private var bioSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Bio")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
             TextField("Write a little about yourself…", text: $bio, axis: .vertical)
                 .lineLimit(3...5)
                 .focused($focus, equals: .bio)
@@ -175,7 +175,7 @@ struct EditProfileView: View {
     private var habitSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Favorite Habit")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
 
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
@@ -216,7 +216,7 @@ struct EditProfileView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Showcase Badges")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 Text("\(showcase.count)/\(PublicProfile.showcaseLimit)")
                     .font(.caption.weight(.bold))

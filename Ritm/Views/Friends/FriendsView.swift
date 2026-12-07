@@ -116,7 +116,7 @@ struct FriendsView: View {
             AvatarView(name: user.name, id: user.id, size: 62)
             VStack(alignment: .leading, spacing: 4) {
                 Text(user.name)
-                    .font(.title3.weight(.bold))
+                    .font(.ritm(.title3))
                 Text(session.myProfile?.bio.isEmpty == false ? session.myProfile?.bio ?? "" : user.email)
                     .font(.subheadline)
                     .opacity(0.85)
@@ -176,7 +176,7 @@ struct FriendsView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(LinearGradient.brand)
             Text("No friends yet")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
             Text("Add friends by their email or phone number, then challenge them!")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -273,7 +273,7 @@ struct AddFriendSheet: View {
                     .foregroundStyle(LinearGradient.brand)
                     .symbolEffect(.bounce, value: state)
                 Text("Add a Friend")
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
                 Text("Search by their email or phone number.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -288,7 +288,7 @@ struct AddFriendSheet: View {
                 )
                 Button(action: search) {
                     Image(systemName: "arrow.right")
-                        .font(.headline)
+                        .font(.ritm(.headline, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(width: 54, height: 54)
                         .background(Circle().fill(LinearGradient.brand).opacity(queryIsValid ? 1 : 0.4))
@@ -350,7 +350,7 @@ struct AddFriendSheet: View {
             HStack(spacing: 14) {
                 AvatarView(name: profile.name, id: profile.id, size: 52)
                 Text(profile.name)
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 Button {
                     send(to: profile)

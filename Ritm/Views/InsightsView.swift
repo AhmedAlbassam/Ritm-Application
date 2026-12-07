@@ -80,7 +80,7 @@ struct InsightsView: View {
     private func messagesCard(_ messages: [InsightMessage]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Insights", systemImage: "lightbulb.fill")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
                 .foregroundStyle(.indigo)
             ForEach(messages) { message in
                 HStack(alignment: .top, spacing: 12) {
@@ -105,7 +105,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Check-ins")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 if report.checkInDelta != 0 {
                     Label {
@@ -164,7 +164,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Consistency")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 Text("Last 17 weeks")
                     .font(.caption)
@@ -213,7 +213,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Best Days")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 Text("Last 12 weeks")
                     .font(.caption)
@@ -255,7 +255,7 @@ struct InsightsView: View {
         let total = max(1, report.categories.reduce(0) { $0 + $1.count })
         return VStack(alignment: .leading, spacing: 12) {
             Text("Life Areas")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
             HStack(spacing: 20) {
                 Chart(report.categories) { item in
                     SectorMark(
@@ -293,7 +293,7 @@ struct InsightsView: View {
     private func goalPerformanceCard(_ report: InsightsReport) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Goal Success Rate")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
             ForEach(report.goalPerformance) { item in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {

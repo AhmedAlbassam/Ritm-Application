@@ -48,7 +48,7 @@ struct CategoryTile: View {
         Button(action: action) {
             VStack(spacing: 8) {
                 Image(systemName: category.icon)
-                    .font(.title3.weight(.semibold))
+                    .font(.ritm(.title3, weight: .semibold))
                     .foregroundStyle(isSelected ? Color.white : category.color)
                     .frame(width: 44, height: 44)
                     .background(
@@ -87,7 +87,7 @@ struct DurationChip: View {
         Button(action: action) {
             VStack(spacing: 0) {
                 Text("\(days)")
-                    .font(.headline.weight(.bold))
+                    .font(.ritm(.headline))
                     .monospacedDigit()
                 Text("days")
                     .font(.caption2.weight(.medium))

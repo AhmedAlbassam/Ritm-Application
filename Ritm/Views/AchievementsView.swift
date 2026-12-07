@@ -29,7 +29,7 @@ struct AchievementsView: View {
                     ForEach(AchievementGroup.allCases, id: \.self) { group in
                         VStack(alignment: .leading, spacing: 12) {
                             Text(group.title)
-                                .font(.title3.weight(.bold))
+                                .font(.ritm(.title3))
                             LazyVGrid(columns: columns, spacing: 16) {
                                 ForEach(Achievement.allCases.filter { $0.group == group }) { achievement in
                                     BadgeTile(
@@ -70,7 +70,7 @@ struct AchievementsView: View {
     private func milestoneSection(_ milestones: [AchievementRecord]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Recent Milestones")
-                .font(.title3.weight(.bold))
+                .font(.ritm(.title3))
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     ForEach(milestones.prefix(12)) { record in
@@ -118,7 +118,7 @@ private struct LevelHeaderCard: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("\(unlocked.count) of \(Achievement.allCases.count) badges")
-                    .font(.title3.weight(.bold))
+                    .font(.ritm(.title3))
                 Label {
                     Text("\(points) points")
                 } icon: {
@@ -180,13 +180,13 @@ private struct MilestoneCard: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: milestone.icon)
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
                     .background(category.color.gradient, in: Circle())
                 Spacer()
                 Text(Double(record.value) / 100, format: .percent)
-                    .font(.headline.weight(.heavy))
+                    .font(.ritm(.headline, weight: .heavy))
                     .foregroundStyle(category.color)
             }
             Text(milestone.title)
@@ -239,7 +239,7 @@ struct AchievementDetailSheet: View {
 
             VStack(spacing: 6) {
                 Text(achievement.title)
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
                 Text(achievement.detail)
                     .font(.body)
                     .foregroundStyle(.secondary)
@@ -257,7 +257,7 @@ struct AchievementDetailSheet: View {
 
                 ShareCardButton(content: ShareCardContent(celebration: .achievement(achievement, date: unlockedAt))) {
                     Label("Share with Friends", systemImage: "square.and.arrow.up")
-                        .font(.headline)
+                        .font(.ritm(.headline, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 15)
@@ -317,7 +317,7 @@ struct MilestoneShareSheet: View {
 
                 ShareCardButton(content: content) {
                     Label("Share with Friends", systemImage: "square.and.arrow.up")
-                        .font(.headline)
+                        .font(.ritm(.headline, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 15)

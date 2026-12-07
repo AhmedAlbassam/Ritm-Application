@@ -23,7 +23,7 @@ struct EmptyStateView: View {
 
             VStack(spacing: 8) {
                 Text("Set Your First Goal")
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
                 Text("Small daily wins add up. Choose a goal, pick how many days, and get a friendly nudge every day.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -33,7 +33,7 @@ struct EmptyStateView: View {
 
             Button(action: onCreate) {
                 Label("Create a Goal", systemImage: "plus")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }

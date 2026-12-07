@@ -104,7 +104,7 @@ struct ShareCardView: View {
                         .textCase(.uppercase)
                         .opacity(0.85)
                     Text(content.title)
-                        .font(.system(size: 28, weight: .heavy, design: .rounded))
+                        .font(.ritm(size: 28, weight: .heavy, design: .rounded))
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)

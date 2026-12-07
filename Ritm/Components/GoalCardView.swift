@@ -24,7 +24,7 @@ struct GoalCardView: View {
                     }
 
                     Text(goal.title)
-                        .font(.headline)
+                        .font(.ritm(.headline, weight: .semibold))
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
                         .lineLimit(2)

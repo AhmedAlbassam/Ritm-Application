@@ -93,7 +93,7 @@ struct GoalDetailView: View {
             .padding(.vertical, 4)
 
             Text(goal.title)
-                .font(.title2.weight(.bold))
+                .font(.ritm(.title2))
                 .multilineTextAlignment(.center)
 
             if goal.isChallengeComplete {
@@ -127,7 +127,7 @@ struct GoalDetailView: View {
                     .font(.title2)
                     .symbolEffect(.bounce, value: achieved)
                 (achieved ? Text("Achieved Today") : Text("Mark Today as Achieved"))
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)

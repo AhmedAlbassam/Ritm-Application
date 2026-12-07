@@ -12,7 +12,8 @@ Create goals across areas of life, set a target number of days, get a daily remi
   - Lock Screen (circular gauge, rectangular summary, inline).
 - **Insights:** check-ins, completion rate, perfect days and best streak; a bar chart (week / month / year); a 17-week consistency heatmap; best weekdays; a life-area donut chart; per-goal success rates; and written insights.
 - **Achievements:** 19 badges in four tiers (Bronze, Silver, Gold, Legendary), levels and points, and per-goal milestones at 25 / 50 / 75 / 100%. Each one gets a full-screen celebration (confetti, light rays, a shining medal, haptics) and a **share card** (1080×1350 image) for Messages, WhatsApp, Instagram and other apps.
-- **Arabic + right-to-left:** the whole app, widgets and notifications are translated, with Arabic plural rules.
+- **Onboarding:** three animated intro screens (رتم logo, building habits, challenging friends), then pick up to 3 first goals with an optional daily reminder. Replay it anytime from **Settings ▸ Replay Intro**.
+- **Arabic + right-to-left:** the whole app, widgets and notifications are translated, with Arabic plural rules. In Arabic, headings and navigation titles use **El Messiri**, the font of the رتم logo (bundled in `Ritm/Resources/Fonts`, SIL Open Font License).
 - **Reminders:** one daily notification per goal, with a "Mark as Achieved ✅" button.
 - **Accounts:** a step-by-step sign-up (name, age, email, phone, password with a strength meter), log in, password reset, log out and delete account.
 - **Profiles:** profile photo (cropped and compressed to about 30 KB, stored in Firestore, so no paid Firebase Storage is needed), a bio, a favorite habit, and up to 3 showcase badges.

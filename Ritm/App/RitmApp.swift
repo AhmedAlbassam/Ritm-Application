@@ -9,6 +9,8 @@ struct RitmApp: App {
     init() {
         // Connects to Firebase when GoogleService-Info.plist is in the app (see README).
         FirebaseSetup.configureIfPossible()
+        // El Messiri navigation titles in Arabic.
+        RitmFont.applyNavigationBarFonts()
 
         let store = DataStore()
         _store = State(initialValue: store)
@@ -30,25 +32,32 @@ struct RitmApp: App {
     }
 }
 
-/// Shows the login screen until someone is signed in.
+/// Shows the intro on first launch, then the login screen until someone is signed in.
 struct AppGate: View {
     @Environment(SessionStore.self) private var session
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     var body: some View {
         ZStack {
-            switch session.phase {
-            case .loading:
-                SplashView()
+            if !hasCompletedOnboarding {
+                OnboardingView()
                     .transition(.opacity)
-            case .signedOut:
-                AuthView()
-                    .transition(.opacity)
-            case .signedIn:
-                RootView()
-                    .transition(.asymmetric(insertion: .scale(scale: 1.05).combined(with: .opacity), removal: .opacity))
+            } else {
+                switch session.phase {
+                case .loading:
+                    SplashView()
+                        .transition(.opacity)
+                case .signedOut:
+                    AuthView()
+                        .transition(.opacity)
+                case .signedIn:
+                    RootView()
+                        .transition(.asymmetric(insertion: .scale(scale: 1.05).combined(with: .opacity), removal: .opacity))
+                }
             }
         }
         .animation(.easeInOut(duration: 0.45), value: session.phase)
+        .animation(.easeInOut(duration: 0.5), value: hasCompletedOnboarding)
         .task { await session.restore() }
     }
 }

@@ -8,9 +8,7 @@ struct DailyQuote: Hashable {
     let arabicSource: String
 
     /// True when the app is running in Arabic.
-    static var isArabic: Bool {
-        (Bundle.main.preferredLocalizations.first ?? "en").hasPrefix("ar")
-    }
+    static var isArabic: Bool { AppLanguage.isArabic }
 
     var text: String { Self.isArabic ? arabic : english }
     var source: String { Self.isArabic ? arabicSource : englishSource }

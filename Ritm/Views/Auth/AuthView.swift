@@ -74,7 +74,7 @@ struct AuthView: View {
                     }
                 }
             Text("Build your daily rhythm — together.")
-                .font(.title3.weight(.semibold))
+                .font(.ritm(.title3, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
         }
@@ -150,7 +150,7 @@ private struct LoginForm: View {
         VStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Welcome back! 👋")
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
                 Text("Log in to see your goals and challenges.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -257,7 +257,7 @@ private struct SignUpFlow: View {
                         go(to: step - 1)
                     } label: {
                         Image(systemName: "chevron.backward")
-                            .font(.headline)
+                            .font(.ritm(.headline, weight: .semibold))
                             .foregroundStyle(.indigo)
                             .frame(width: 54, height: 54)
                             .background(Color.indigo.opacity(0.12), in: Circle())
@@ -314,7 +314,7 @@ private struct SignUpFlow: View {
     private func stepHeader(_ title: LocalizedStringKey, _ subtitle: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
-                .font(.title2.weight(.bold))
+                .font(.ritm(.title2))
             Text(subtitle)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -464,7 +464,7 @@ private struct ForgotPasswordSheet: View {
                     .symbolEffect(.bounce, value: didSend)
                     .padding(.top, 20)
                 Text("Check your inbox")
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
                 Text("We sent a link to reset your password to \(email).")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
@@ -475,7 +475,7 @@ private struct ForgotPasswordSheet: View {
                     .foregroundStyle(LinearGradient.brand)
                     .padding(.top, 20)
                 Text("Reset your password")
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
                 Text("Enter your account email and we'll send you a reset link.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)

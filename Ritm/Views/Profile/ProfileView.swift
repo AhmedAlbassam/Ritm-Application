@@ -89,7 +89,7 @@ struct ProfileView: View {
                     .padding(.top, -60)
 
                 Text(profile.name)
-                    .font(.title2.weight(.bold))
+                    .font(.ritm(.title2))
 
                 if profile.bio.isEmpty {
                     if isMe {
@@ -121,7 +121,7 @@ struct ProfileView: View {
         let category = profile.favoriteCategory ?? .personal
         return HStack(spacing: 14) {
             Image(systemName: category.icon)
-                .font(.title3.weight(.bold))
+                .font(.ritm(.title3))
                 .foregroundStyle(.white)
                 .frame(width: 46, height: 46)
                 .background(category.color.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -131,7 +131,7 @@ struct ProfileView: View {
                     .textCase(.uppercase)
                     .foregroundStyle(.secondary)
                 Text(profile.favoriteHabit.isEmpty ? category.title : profile.favoriteHabit)
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
             }
             Spacer(minLength: 0)
             Image(systemName: "heart.fill")
@@ -148,7 +148,7 @@ struct ProfileView: View {
         return VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Label("Showcase", systemImage: "rosette")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 if isMe {
                     Button {
@@ -226,7 +226,7 @@ struct ProfileView: View {
             Image(systemName: icon)
                 .foregroundStyle(color)
             Text(value, format: .number)
-                .font(.title3.weight(.bold))
+                .font(.ritm(.title3))
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)

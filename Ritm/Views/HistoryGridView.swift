@@ -17,7 +17,7 @@ struct HistoryGridView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Check-in History")
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Spacer()
                 if let first = days.first, let last = days.last {
                     Text("\(first.formatted(.dateTime.month(.abbreviated).day())) – \(last.formatted(.dateTime.month(.abbreviated).day()))")

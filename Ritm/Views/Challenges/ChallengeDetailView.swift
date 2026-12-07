@@ -45,7 +45,7 @@ struct ChallengeDetailView: View {
                         showResults = true
                     } label: {
                         Label("View Results", systemImage: "trophy.fill")
-                            .font(.headline)
+                            .font(.ritm(.headline, weight: .semibold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
@@ -188,7 +188,7 @@ struct ChallengeDetailView: View {
             .frame(width: 130, height: 130)
 
             Text(challenge.title)
-                .font(.title2.weight(.bold))
+                .font(.ritm(.title2))
                 .multilineTextAlignment(.center)
 
             Text("\(challenge.startDate.formatted(.dateTime.month(.abbreviated).day())) – \(challenge.endDate.formatted(.dateTime.month(.abbreviated).day()))")
@@ -215,7 +215,7 @@ struct ChallengeDetailView: View {
                     .font(.title2)
                     .symbolEffect(.bounce, value: checkedToday)
                 (checkedToday ? Text("Done for today!") : Text("Check in for today"))
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
@@ -257,7 +257,7 @@ struct LeaderboardCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Leaderboard", systemImage: "list.number")
-                .font(.headline)
+                .font(.ritm(.headline, weight: .semibold))
 
             if board.isEmpty {
                 Text("No one has joined yet.")
@@ -428,7 +428,7 @@ struct TeamGradeCard: View {
                     .textCase(.uppercase)
                     .foregroundStyle(.secondary)
                 Text(grade.praise)
-                    .font(.headline)
+                    .font(.ritm(.headline, weight: .semibold))
                 Text("Average completion: \(rate.formatted(.percent.precision(.fractionLength(0))))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
