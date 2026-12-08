@@ -54,6 +54,7 @@ struct DailySummaryCard: View {
         }
         .foregroundStyle(.white)
         .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(LinearGradient.brand, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .shadow(color: Color.ritmAccent.opacity(0.3), radius: 16, y: 8)
         .animation(.spring(response: 0.5, dampingFraction: 0.8), value: achieved)
