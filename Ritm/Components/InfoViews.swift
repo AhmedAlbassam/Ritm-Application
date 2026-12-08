@@ -7,12 +7,15 @@ struct StatTile: View {
     let value: String
     let color: Color
 
+    /// Grows with the text size so the icon always fits inside its circle.
+    @ScaledMetric(relativeTo: .subheadline) private var iconCircle: CGFloat = 34
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Image(systemName: icon)
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(color)
-                .frame(width: 34, height: 34)
+                .frame(width: iconCircle, height: iconCircle)
                 .background(color.opacity(0.14), in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(value)
