@@ -59,6 +59,15 @@ final class ScreenshotTourTests: XCTestCase {
         if button.waitForExistence(timeout: 5) { button.tap() }
     }
 
+    /// The results board opens by itself the first time a finished challenge is viewed.
+    private func closeResultsIfShown(_ app: XCUIApplication, name: String) {
+        let close = app.buttons["closeResults"]
+        if close.waitForExistence(timeout: 2.5) {
+            snap(name, wait: 3)
+            close.tap()
+        }
+    }
+
     /// Screenshots and closes any achievement celebration that pops up.
     private func dismissCelebrations(_ app: XCUIApplication) {
         let continueButton = app.buttons["celebrationContinue"]
@@ -92,7 +101,10 @@ final class ScreenshotTourTests: XCTestCase {
     }
 
     func test3_MainTour() {
-        let app = launch(["-hasCompletedOnboarding", "YES", "-sessionMode", "demo"])
+        let app = launch([
+            "-hasCompletedOnboarding", "YES", "-sessionMode", "demo",
+            "-resetDemoData", "YES", "-seenChallengeResults", "",
+        ])
 
         // Today
         Thread.sleep(forTimeInterval: 2)
@@ -132,6 +144,7 @@ final class ScreenshotTourTests: XCTestCase {
         tab(app, 1)
         snap("20-challenges")
         if tap(app.buttons["challengeCard-demo-duel"]) {
+            closeResultsIfShown(app, name: "21b-results-unexpected")
             snap("21-challenge-1v1")
             app.swipeUp()
             snap("22-challenge-1v1-scrolled")
@@ -142,6 +155,7 @@ final class ScreenshotTourTests: XCTestCase {
             back(app)
         }
         if tap(app.buttons["challengeCard-demo-group"]) {
+            closeResultsIfShown(app, name: "24b-results-unexpected")
             snap("24-challenge-group")
             app.swipeUp()
             snap("25-challenge-group-scrolled")
@@ -149,10 +163,8 @@ final class ScreenshotTourTests: XCTestCase {
         }
         app.swipeUp()
         if tap(app.buttons["challengeCard-demo-finished"]) {
-            snap("26-results-board", wait: 4)
-            if tap(app.buttons["closeResults"]) {
-                snap("27-challenge-finished")
-            }
+            closeResultsIfShown(app, name: "26-results-board")
+            snap("27-challenge-finished")
             back(app)
         }
 

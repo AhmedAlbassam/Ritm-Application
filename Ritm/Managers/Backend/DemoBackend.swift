@@ -46,6 +46,12 @@ final class DemoBackend: SocialBackend {
         if state.chats == nil {
             state.chats = Self.seedChats(me: state.me.id)
         }
+        // Launch argument `-resetDemoData YES` starts from fresh sample data
+        // (the UI screenshot tour uses it so challenges are always mid-way).
+        if UserDefaults.standard.bool(forKey: "resetDemoData") {
+            state = Self.seed()
+            save()
+        }
     }
 
     private func save() {

@@ -85,7 +85,14 @@ struct SunburstView: View {
             ForEach(0..<rayCount, id: \.self) { index in
                 Capsule()
                     .fill(LinearGradient(
-                        colors: [.clear, color.opacity(0.28), .clear],
+                        stops: [
+                            .init(color: .clear, location: 0),
+                            .init(color: color.opacity(0.28), location: 0.25),
+                            .init(color: .clear, location: 0.45),
+                            .init(color: .clear, location: 0.55),
+                            .init(color: color.opacity(0.28), location: 0.75),
+                            .init(color: .clear, location: 1),
+                        ],
                         startPoint: .top,
                         endPoint: .bottom
                     ))
