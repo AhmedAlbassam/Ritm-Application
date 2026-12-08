@@ -156,6 +156,7 @@ struct SettingsView: View {
                                 .frame(width: 22, height: 22)
                         }
                     }
+                    .accessibilityIdentifier("themeRow")
                 } header: {
                     Text("Appearance")
                 }

@@ -17,6 +17,7 @@ struct FriendsView: View {
                             NavigationLink { ProfileView(userID: user.id) } label: { EmptyView() }
                                 .opacity(0)
                             profileCard(user)
+                                .accessibilityIdentifier("myProfileCard")
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -54,6 +55,7 @@ struct FriendsView: View {
                             } label: {
                                 friendRow(friend)
                             }
+                            .accessibilityIdentifier("friendRow-\(friend.id)")
                             .swipeActions(edge: .trailing) {
                                     Button(role: .destructive) {
                                         friendToRemove = friend

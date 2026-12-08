@@ -47,6 +47,7 @@ struct GoalCardView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("goalCard")
 
             CheckInButton(isCompleted: achieved, color: category.color, action: onToggle)
         }

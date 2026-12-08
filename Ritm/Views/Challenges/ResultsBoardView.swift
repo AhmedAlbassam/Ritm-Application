@@ -91,6 +91,7 @@ struct ResultsBoardView: View {
                                     .background(.white.opacity(0.18), in: Capsule())
                             }
                             .buttonStyle(PressableButtonStyle(scale: 0.97))
+                            .accessibilityIdentifier("closeResults")
                         }
                         .transition(.opacity)
                     }

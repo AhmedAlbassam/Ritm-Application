@@ -252,7 +252,7 @@ struct GoalDetailView: View {
 
         let wasComplete = goal.isChallengeComplete
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
-            goal.toggleAchieved(on: date)
+            _ = goal.toggleAchieved(on: date)
         }
         AppEvents.goalsDidChange(in: modelContext)
         if wasComplete != goal.isChallengeComplete {

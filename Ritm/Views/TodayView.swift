@@ -150,11 +150,13 @@ struct TodayView: View {
                 } label: {
                     Label("Settings", systemImage: "gearshape")
                 }
+                .accessibilityIdentifier("menuSettings")
             } label: {
                 Image(systemName: "line.3.horizontal.circle")
                     .font(.title3)
             }
             .accessibilityLabel(Text("Menu"))
+            .accessibilityIdentifier("todayMenu")
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button {
@@ -165,6 +167,7 @@ struct TodayView: View {
                     .symbolRenderingMode(.hierarchical)
             }
             .accessibilityLabel(Text("Add Goal"))
+            .accessibilityIdentifier("addGoalButton")
         }
     }
 }

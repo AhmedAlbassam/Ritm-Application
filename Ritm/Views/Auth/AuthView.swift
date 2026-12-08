@@ -109,6 +109,7 @@ struct AuthView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(mode == value ? .isSelected : [])
+        .accessibilityIdentifier(value == .login ? "loginTab" : "signUpTab")
     }
 
     #if DEBUG
@@ -125,6 +126,7 @@ struct AuthView: View {
                 .overlay(Capsule().strokeBorder(.white.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
         }
         .buttonStyle(PressableButtonStyle(scale: 0.96))
+        .accessibilityIdentifier("demoLogin")
     }
     #endif
 }

@@ -460,6 +460,7 @@ struct TeamChatCard: View {
             .cardStyle(cornerRadius: 22)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("teamChatCard")
         .animation(.spring, value: hasUnread)
         .task(id: challenge.id) {
             do {

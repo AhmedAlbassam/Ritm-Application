@@ -55,7 +55,7 @@ final class TodayViewModel {
         let wasComplete = goal.isChallengeComplete
 
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
-            goal.toggleAchieved(on: today)
+            _ = goal.toggleAchieved(on: today)
         }
 
         // Saves, refreshes widgets, and queues any milestone / achievement celebration.

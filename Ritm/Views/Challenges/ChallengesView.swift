@@ -41,6 +41,7 @@ struct ChallengesView: View {
                                     ChallengeCard(challenge: challenge, meID: meID)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityIdentifier("challengeCard-\(challenge.id)")
                             }
                         }
                     }
@@ -52,6 +53,7 @@ struct ChallengesView: View {
                                     ChallengeCard(challenge: challenge, meID: meID)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityIdentifier("challengeCard-\(challenge.id)")
                             }
                         }
                     }
@@ -63,6 +65,7 @@ struct ChallengesView: View {
                                     ChallengeCard(challenge: challenge, meID: meID)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityIdentifier("challengeCard-\(challenge.id)")
                             }
                         }
                     }
