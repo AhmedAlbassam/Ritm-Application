@@ -35,7 +35,8 @@ struct AnimatedAuthBackground: View {
                     let symbol = symbols[index]
                     Image(systemName: symbol.0)
                         .font(.system(size: symbol.3, weight: .bold))
-                        .foregroundStyle(.white.opacity(0.14))
+                        // Very faint so they never compete with text drawn on top.
+                        .foregroundStyle(.white.opacity(0.07))
                         .rotationEffect(.degrees(animate ? 12 : -12))
                         .offset(
                             x: proxy.size.width * symbol.1,

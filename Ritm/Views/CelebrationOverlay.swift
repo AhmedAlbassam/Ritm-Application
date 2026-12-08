@@ -108,6 +108,7 @@ struct CelebrationOverlay: View {
                             .background(.white.opacity(0.18), in: Capsule())
                     }
                     .buttonStyle(PressableButtonStyle(scale: 0.97))
+                    .accessibilityIdentifier("celebrationContinue")
                 }
                 .padding(.horizontal, 28)
                 .padding(.bottom, 24)

@@ -230,6 +230,7 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
+                        .accessibilityIdentifier("settingsDone")
                 }
             }
             .task { await notifications.refreshAuthorizationStatus() }

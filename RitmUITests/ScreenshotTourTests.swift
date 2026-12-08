@@ -54,8 +54,20 @@ final class ScreenshotTourTests: XCTestCase {
     }
 
     private func tab(_ app: XCUIApplication, _ index: Int) {
+        dismissCelebrations(app)
         let button = app.tabBars.buttons.element(boundBy: index)
         if button.waitForExistence(timeout: 5) { button.tap() }
+    }
+
+    /// Screenshots and closes any achievement celebration that pops up.
+    private func dismissCelebrations(_ app: XCUIApplication) {
+        let continueButton = app.buttons["celebrationContinue"]
+        var count = 0
+        while continueButton.waitForExistence(timeout: 1.5), count < 6 {
+            count += 1
+            snap("09-celebration-\(count)", wait: 1.5)
+            continueButton.tap()
+        }
     }
 
     // MARK: Tours
@@ -83,7 +95,9 @@ final class ScreenshotTourTests: XCTestCase {
         let app = launch(["-hasCompletedOnboarding", "YES", "-sessionMode", "demo"])
 
         // Today
-        snap("10-today", wait: 3)
+        Thread.sleep(forTimeInterval: 2)
+        dismissCelebrations(app)
+        snap("10-today", wait: 1)
         app.swipeUp()
         snap("11-today-scrolled")
         app.swipeDown()
@@ -110,7 +124,8 @@ final class ScreenshotTourTests: XCTestCase {
                 snap("18-themes")
                 back(app)
             }
-            app.swipeDown(velocity: .fast)
+            app.swipeDown()
+            tap(app.buttons["settingsDone"])
         }
 
         // Challenges

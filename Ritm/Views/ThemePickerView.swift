@@ -109,10 +109,13 @@ private struct ThemeCard: View {
                             Capsule().fill(.white.opacity(0.5)).frame(width: 60, height: 6)
                         }
                         Spacer()
-                        Circle()
-                            .fill(.white)
-                            .frame(width: 30, height: 30)
-                            .overlay(Image(systemName: "checkmark").font(.caption.weight(.heavy)).foregroundStyle(theme.accent))
+                        if isSelected {
+                            Circle()
+                                .fill(.white)
+                                .frame(width: 30, height: 30)
+                                .overlay(Image(systemName: "checkmark").font(.caption.weight(.heavy)).foregroundStyle(theme.accent))
+                                .transition(.scale.combined(with: .opacity))
+                        }
                     }
                     .foregroundStyle(.white)
                     .padding(.horizontal, 18)
