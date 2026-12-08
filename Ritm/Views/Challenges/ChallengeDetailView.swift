@@ -340,14 +340,16 @@ struct RankBadge: View {
 
 struct GradeChip: View {
     let grade: Grade
+    /// Use on colored backgrounds (podium, results rows) for contrast.
+    var onColor = false
 
     var body: some View {
         Text(grade.rawValue)
             .font(.caption.weight(.heavy))
-            .foregroundStyle(grade.color)
+            .foregroundStyle(onColor ? Color.black.opacity(0.8) : grade.color)
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
-            .background(grade.color.opacity(0.15), in: Capsule())
+            .background(onColor ? grade.color : grade.color.opacity(0.15), in: Capsule())
     }
 }
 

@@ -148,7 +148,7 @@ struct ResultsBoardView: View {
                             VStack(spacing: 4) {
                                 Text(entry.rank, format: .number)
                                     .font(.system(size: 30, weight: .black, design: .rounded))
-                                GradeChip(grade: entry.grade)
+                                GradeChip(grade: entry.grade, onColor: true)
                             }
                             .foregroundStyle(.white)
                             .padding(.top, 10)
@@ -193,7 +193,7 @@ struct ResultsBoardView: View {
                     Spacer()
                     Text(entry.completed.daysLabel)
                         .font(.caption.weight(.semibold))
-                    GradeChip(grade: entry.grade)
+                    GradeChip(grade: entry.grade, onColor: true)
                 }
                 .foregroundStyle(.white)
                 .padding(12)

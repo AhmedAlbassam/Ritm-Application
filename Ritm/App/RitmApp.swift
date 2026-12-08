@@ -23,6 +23,8 @@ struct RitmApp: App {
     var body: some Scene {
         WindowGroup {
             AppGate()
+                // Very large, but stops short of sizes where layouts must break words.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .id(store.generation)
                 .modelContainer(store.container)
                 .environment(store)

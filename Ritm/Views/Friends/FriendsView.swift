@@ -125,7 +125,7 @@ struct FriendsView: View {
     }
 
     private func profileCard(_ user: UserProfile) -> some View {
-        HStack(spacing: 16) {
+        AdaptiveStack(spacing: 16) {
             AvatarView(name: user.name, id: user.id, size: 62)
             VStack(alignment: .leading, spacing: 4) {
                 Text(user.name)
@@ -150,7 +150,7 @@ struct FriendsView: View {
     }
 
     private func friendRow(_ friend: Friend) -> some View {
-        HStack(spacing: 12) {
+        AdaptiveStack(spacing: 12) {
             AvatarView(name: friend.name, id: friend.id, size: 44)
             VStack(alignment: .leading, spacing: 2) {
                 Text(friend.name)
@@ -172,6 +172,8 @@ struct FriendsView: View {
             } label: {
                 Label("Challenge", systemImage: "bolt.fill")
                     .font(.caption.weight(.bold))
+                    .lineLimit(1)
+                    .fixedSize()
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)

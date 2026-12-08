@@ -23,7 +23,7 @@ struct DailySummaryCard: View {
     }
 
     var body: some View {
-        HStack(spacing: 20) {
+        AdaptiveStack(spacing: 20) {
             ZStack {
                 ProgressRing(
                     progress: progress,

@@ -15,8 +15,12 @@ struct DailyQuote: Hashable {
 
     /// The same quote for everyone on a given calendar day, a new one each day.
     static func forDay(_ date: Date = .now) -> DailyQuote {
-        let reference = Calendar.current.date(from: DateComponents(year: 2024, month: 1, day: 1)) ?? .distantPast
-        let dayNumber = max(0, Calendar.current.numberOfDays(from: reference, to: date))
+        // Gregorian on purpose: with a Hijri device calendar, "year 2024" would be centuries
+        // in the future and the quote would never change.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = .current
+        let reference = gregorian.date(from: DateComponents(year: 2024, month: 1, day: 1)) ?? .distantPast
+        let dayNumber = max(0, gregorian.numberOfDays(from: reference, to: date))
         return all[dayNumber % all.count]
     }
 

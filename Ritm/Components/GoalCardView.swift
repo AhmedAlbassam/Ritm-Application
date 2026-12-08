@@ -11,7 +11,7 @@ struct GoalCardView: View {
         let category = goal.category
         let achieved = goal.isAchieved(on: today)
 
-        HStack(spacing: 14) {
+        AdaptiveStack(spacing: 14) {
             NavigationLink(value: goal) {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 6) {

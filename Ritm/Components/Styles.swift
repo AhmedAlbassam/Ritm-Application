@@ -29,3 +29,20 @@ extension LinearGradient {
         LinearGradient(colors: ThemeStore.shared.theme.colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }
+
+/// Side by side normally; stacked vertically at accessibility text sizes,
+/// so large text never has to break words to fit.
+struct AdaptiveStack<Content: View>: View {
+    var spacing: CGFloat = 12
+    var alignment: VerticalAlignment = .center
+    @ViewBuilder var content: () -> Content
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
+            : AnyLayout(HStackLayout(alignment: alignment, spacing: spacing))
+        layout(content)
+    }
+}

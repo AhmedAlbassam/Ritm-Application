@@ -151,7 +151,7 @@ struct ChallengeCard: View {
         let checkedToday = challenge.member(meID)?.checkIns.contains(DayKey.string(from: today)) ?? false
         let color = challenge.category.color
 
-        HStack(spacing: 14) {
+        AdaptiveStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 8) {
                     Image(systemName: challenge.category.icon)
@@ -255,7 +255,7 @@ private struct InvitationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
+            AdaptiveStack(spacing: 12) {
                 AvatarView(name: inviterName, id: challenge.creatorID, size: 44)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("\(inviterName) challenged you!")
@@ -269,7 +269,7 @@ private struct InvitationCard: View {
                 Spacer(minLength: 0)
             }
 
-            HStack(spacing: 10) {
+            AdaptiveStack(spacing: 10) {
                 Button {
                     respond(accept: false)
                 } label: {

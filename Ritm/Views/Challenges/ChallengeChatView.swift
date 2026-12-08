@@ -49,6 +49,7 @@ struct ChallengeChatView: View {
         .overlay(alignment: .bottom) { burstLayer }
         .navigationTitle("Team Chat")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 VStack(spacing: 0) {

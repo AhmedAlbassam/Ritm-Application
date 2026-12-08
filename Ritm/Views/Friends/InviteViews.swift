@@ -209,7 +209,7 @@ struct InviteShareCard: View {
                 Spacer(minLength: 0)
             }
 
-            HStack(spacing: 10) {
+            AdaptiveStack(spacing: 10) {
                 Button {
                     guard let link, let url = whatsAppURL(for: link) else { return }
                     openURL(url)
